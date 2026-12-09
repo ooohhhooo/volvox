@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Agent 面板 · Google 额度",
+  "version": "1.6",
+  "description": "你打开 Flow 或 Gemini 用量页（gemini.google.com/usage）时，读页面上显示的积分和用量，发给本机 Agent 面板（127.0.0.1）。Gemini 普通聊天页不读。不读登录信息，不发到任何外部服务器。",
+  "permissions": ["storage"],
+  "host_permissions": ["http://127.0.0.1:8790/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "Agent 面板 · Google 额度", "default_popup": "popup.html"},
+  "content_scripts": [
+    {
+      "matches": ["https://flow.google.com/*", "https://labs.google/*"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://flow.google.com/*", "https://labs.google/*", "https://gemini.google.com/*", "https://ogs.google.com/*", "https://one.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}

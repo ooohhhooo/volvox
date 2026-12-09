@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><title>Volvox · 全部任务</title>
+<link rel="stylesheet" href="fonts/ChakraPetch.css"><link rel="stylesheet" href="fonts/Rajdhani.css">
+<style>
+:root { --claude:#FF8A4C; --codex:#4FA3FF; --gemini:#B07CFF; --grok:#E2B55E; --cy:#6FE7FF; --wait:#FFC145; --run:#3DF2A8; --fail:#FF5A6E;
+  --ink:#EEF5FF; --ink2:#BAC7D9; --ink3:#8396B0; --line:color-mix(in srgb, var(--cy) 16%, transparent); --line2:color-mix(in srgb, var(--cy) 38%, transparent);
+  --bg:#040A16; --pan:rgba(6,14,30,.88); --disp:"Chakra Petch","PingFang SC",sans-serif; --num:"Rajdhani","Chakra Petch",sans-serif; --cn:-apple-system,"PingFang SC",sans-serif; }
+:root { --fg:#FFFFFF; --pan2:rgba(6,14,30,.92); --deep:rgba(4,10,22,.9); --on-cy:#03101E; --user:#FFD9A8; --gem-ink:#D9CCFF; color-scheme:dark; }
+html.light { --claude:#E5672D; --codex:#2C7BE0; --gemini:#8656F0; --grok:#A8771F; --cy:#0B8DBE; --wait:#C98500; --run:#0E9F6E; --fail:#E5484D;
+  --ink:#0C1A2E; --ink2:#33455E; --ink3:#64748B; --line:rgba(11,141,190,.2); --line2:rgba(11,141,190,.48);
+  --bg:#EEF2F8; --pan:rgba(255,255,255,.9); --pan2:rgba(255,255,255,.94); --deep:rgba(255,255,255,.96); --fg:#0C1A2E; --on-cy:#FFFFFF; --user:#A3530F; --gem-ink:#6B3FD6; color-scheme:light; }
+html.light .opw .ost, html.light .tag.done, html.light .dh .sx.done { border-color:rgba(12,26,46,.18); }
+html.light .opw .pic { filter:saturate(.7) brightness(.95); }
+html.light .opw.on .pic { filter:none; }
+/* 主题：底透明露出外面的壁纸，面板用外面传进来的磨砂玻璃色 */
+html.skin, html.skin body { background:transparent !important; }
+html.skin .grid { display:none; }
+
+/* 浅色 / 主题：人脑全息还是放在一块深色的圆形全息台里（加色发光在浅底上看不见），边缘淡出 */
+html.light #gl { background:#071226; -webkit-mask-image:radial-gradient(circle var(--holo-r, 340px) at var(--holo-x, 50%) var(--holo-y, 40%), #000 calc(100% - 1.5px), transparent 100%); }
+#holo { display:none; position:fixed; z-index:2; pointer-events:none; border-radius:50%; border:1px solid var(--line2);
+  box-shadow:0 0 0 6px color-mix(in srgb, var(--cy) 7%, transparent), 0 0 0 7px color-mix(in srgb, var(--cy) 22%, transparent), 0 18px 50px rgba(8,20,40,.28), inset 0 0 60px rgba(0,0,0,.55); }
+#holo::before, #holo::after { content:''; position:absolute; left:50%; width:1px; height:10px; background:var(--cy); opacity:.7; }
+#holo::before { top:-12px; } #holo::after { bottom:-12px; }
+html.light #holo { display:block; }
+html.skin #gl { background:radial-gradient(circle calc(var(--holo-r, 340px) * 1.1) at var(--holo-x, 50%) var(--holo-y, 40%), rgba(4,8,16,.34), rgba(4,8,16,.12) 55%, transparent 78%); }
+html.light #ctitle { top:calc(var(--holo-top, 10px) + 44px); letter-spacing:.42em; font-size:11px; color:#BFEFFF; text-shadow:0 0 12px rgba(111,231,255,.55); }
+/* 主题壁纸下：大脑后面的壁纸由外层页面磨砂成一块「镜片」（外层 .bs-lens，iframe 里拿不到壁纸）；这里只画镜片的边和高光，不再铺深色底 */
+html.skin #gl, html.light.skin #gl { background:none; -webkit-mask-image:none; }
+html.skin #holo { display:block; background:radial-gradient(circle at 50% 38%, rgba(255,255,255,.06), transparent 62%); border:1px solid color-mix(in srgb, var(--cy) 30%, transparent);
+  box-shadow:0 0 0 5px color-mix(in srgb, var(--cy) 5%, transparent), 0 0 0 6px color-mix(in srgb, var(--cy) 16%, transparent), 0 24px 60px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.12); }
+/* 浅色主题：墨线大脑放在一颗白色玻璃球里 */
+html.light.skin #holo { background:radial-gradient(circle at 50% 30%, rgba(255,255,255,.4), rgba(255,255,255,.16) 60%, rgba(255,255,255,.08)); border-color:color-mix(in srgb, var(--cy) 34%, rgba(255,255,255,.7));
+  box-shadow:0 0 0 5px rgba(255,255,255,.18), 0 0 0 6px color-mix(in srgb, var(--cy) 22%, transparent), 0 26px 60px rgba(40,30,20,.14), inset 0 2px 0 rgba(255,255,255,.85), inset 0 -24px 60px color-mix(in srgb, var(--cy) 8%, transparent); }
+html.light.skin #ctitle { color:var(--cy); text-shadow:0 1px 0 rgba(255,255,255,.7); }
+html.skin #holo, html.light.skin #holo { display:none; }   /* 主题壁纸下不要任何圆框：深色靠外层羽化暗角，浅色靠大脑自己的白色衬底，线条靠描边 */
+
+* { box-sizing:border-box; margin:0; padding:0; }
+html,body { height:100%; overflow:hidden; background:var(--bg); color:var(--ink2); font:500 13px/1.5 var(--cn); -webkit-font-smoothing:antialiased; }
+#gl { position:fixed; inset:0; z-index:0; }
+.grid { position:fixed; inset:0; pointer-events:none; z-index:1; background-image:linear-gradient(color-mix(in srgb, var(--cy) 3%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--cy) 3%, transparent) 1px, transparent 1px); background-size:44px 44px; mask-image:radial-gradient(ellipse 70% 60% at 50% 35%, #000 20%, transparent 80%); }
+#fxb, #fx { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; }
+#fxb { z-index:1; } #fx { z-index:5; }
+.ui { position:fixed; inset:0; z-index:4; pointer-events:none; }
+.ui > * { pointer-events:auto; }
+.ch { --c:14px; --bd:var(--line); position:relative; clip-path:polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c))); background:var(--bd); }
+.ch::before { content:''; position:absolute; inset:1px; clip-path:inherit; background:var(--pan); }
+.ch > * { position:relative; }
+.ttl { display:flex; align-items:baseline; gap:10px; }
+.ttl b { font:700 12.5px var(--disp); letter-spacing:.16em; color:var(--cy); }
+.ttl b::before { content:'// '; color:var(--ink3); }
+.ttl span { font:600 13px var(--cn); color:var(--ink); }
+.ttl i { margin-left:auto; font:500 12px var(--cn); font-style:normal; color:var(--ink3); }
+#top { position:absolute; left:16px; right:16px; top:10px; height:46px; display:flex; align-items:center; gap:20px; padding:0 18px; }
+.brand { display:flex; align-items:center; gap:10px; }
+.brand b { font:700 19px var(--disp); color:var(--ink); letter-spacing:.14em; }
+.brand em { font:600 11px var(--disp); font-style:normal; color:var(--cy); letter-spacing:.24em; }
+.sync { display:flex; align-items:center; gap:7px; font:600 11.5px var(--disp); color:var(--ink3); letter-spacing:.14em; }
+.sync i { width:7px; height:7px; background:var(--run); box-shadow:0 0 10px var(--run); transform:rotate(45deg); animation:bl 1.8s infinite; }
+.alert { display:flex; align-items:center; gap:8px; padding:4px 12px; background:color-mix(in srgb, var(--wait) 14%, transparent); border:1px solid color-mix(in srgb, var(--wait) 55%, transparent); color:var(--wait); font:700 13px var(--cn); cursor:pointer; }
+@keyframes bl { 50% { opacity:.25 } }
+.kp { margin-left:auto; display:flex; align-items:center; }
+.kp div { padding:0 18px; border-left:1px solid var(--line); display:flex; align-items:baseline; gap:8px; }
+.kp b { font:700 24px/1 var(--num); color:var(--ink); }
+.kp b.w { color:var(--wait); }
+.kp span { font:500 12px var(--cn); color:var(--ink2); }
+#clock { font:600 18px var(--num); color:var(--ink); padding-left:18px; border-left:1px solid var(--line); letter-spacing:.04em; }
+#left { position:absolute; left:16px; top:70px; bottom:16px; width:var(--lw, 344px); display:flex; flex-direction:column; gap:14px; }
+#ops { display:grid; grid-template-columns:repeat(var(--n, 3), minmax(0, 1fr)); gap:8px; height:196px; flex:none; margin-top:10px; }   /* 左栏宽度跟着卡片数走（每张卡宽度不变），下面的全部任务一样宽 */
+.opw { --a:var(--claude); position:relative; cursor:pointer; }
+.opw .card { position:absolute; inset:12px 0 0 0; --c:10px; --bd:color-mix(in srgb,var(--a) 40%,transparent); }
+.opw .card::before { background:linear-gradient(180deg, color-mix(in srgb,var(--a) 14%,var(--pan2)) 0%, var(--pan2) 75%); }
+.opw .big { position:absolute; right:6px; top:4px; font:700 64px/1 var(--num); color:color-mix(in srgb,var(--a) 14%,transparent); z-index:1; pointer-events:none; }
+.opw .pic { position:absolute; left:50%; bottom:58px; height:138px; width:120%; transform:translateX(-50%); background:var(--img) center top/contain no-repeat; z-index:2; pointer-events:none;
+  -webkit-mask-image:linear-gradient(#000 70%, transparent 100%); filter:saturate(.45) brightness(.7) drop-shadow(0 0 1px color-mix(in srgb,var(--a) 80%,transparent)); transition:filter .35s; }
+.opw.on .pic { filter:saturate(1.05) brightness(1.02) drop-shadow(0 0 6px color-mix(in srgb,var(--a) 70%,transparent)); }
+.opw .foot { position:absolute; left:1px; right:1px; bottom:1px; height:58px; padding:7px 10px 0 11px; background:var(--deep); border-top:1px solid color-mix(in srgb,var(--a) 50%,transparent); z-index:3; }
+.opw .nm { display:flex; align-items:center; justify-content:space-between; gap:4px; font:700 12px var(--disp); color:var(--ink); letter-spacing:.03em; white-space:nowrap; }
+.opw .ost { font:700 9px/14px var(--disp); letter-spacing:.06em; padding:0 3px; flex:none; color:var(--ink3); border:1px solid color-mix(in srgb, var(--fg) 14%, transparent); }
+.opw.on .ost { color:#03140C; background:var(--run); border-color:var(--run); }
+.opw .qb { height:3px; background:color-mix(in srgb, var(--fg) 8%, transparent); margin-top:7px; }
+.opw .qb b { display:block; height:100%; background:var(--a); box-shadow:0 0 6px var(--a); }
+.opw .ql { display:flex; justify-content:space-between; gap:4px; font:500 11px var(--cn); color:var(--ink3); margin-top:3px; white-space:nowrap; }
+.opw .ql em { font:700 13px var(--num); font-style:normal; color:var(--ink); }
+.opw.sel .card { --bd:var(--a); }
+.opw.sel .card::after { content:'筛选中'; position:absolute; right:12px; top:4px; font:700 9.5px var(--disp); letter-spacing:.14em; color:var(--a); z-index:4; }
+.opw:hover .card { --bd:color-mix(in srgb,var(--a) 75%,transparent); }
+#list { flex:1; min-height:0; display:flex; flex-direction:column; padding:14px 0 0; }
+#list .ttl { padding:0 16px; }
+.flt { display:flex; gap:6px; padding:10px 16px 8px; flex-wrap:wrap; }
+.flt button { font:600 12px var(--cn); color:var(--ink2); background:color-mix(in srgb, var(--cy) 6%, transparent); border:1px solid var(--line); padding:3px 10px; cursor:pointer; clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%); }
+.flt button.on { color:var(--on-cy); background:var(--cy); border-color:var(--cy); }
+.items { flex:1; overflow-y:auto; padding:0 10px 12px; }
+.items::-webkit-scrollbar, .steps::-webkit-scrollbar, .track::-webkit-scrollbar { width:6px; height:6px; }
+.items::-webkit-scrollbar-thumb, .steps::-webkit-scrollbar-thumb, .track::-webkit-scrollbar-thumb { background:color-mix(in srgb, var(--cy) 20%, transparent); }
+.gh { font:700 11px var(--disp); letter-spacing:.16em; color:var(--ink3); padding:10px 6px 4px; }
+.it { --a:var(--claude); position:relative; padding:9px 10px 9px 14px; cursor:pointer; margin-bottom:3px; border-left:2px solid color-mix(in srgb,var(--a) 70%,transparent); background:color-mix(in srgb, var(--fg) 1.5%, transparent); }
+.it:hover { background:color-mix(in srgb, var(--cy) 5%, transparent); }
+.it.sel { background:linear-gradient(90deg, color-mix(in srgb,var(--a) 22%,transparent), color-mix(in srgb, var(--cy) 4%, transparent)); border-left-width:3px; box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 40%,transparent); }
+.it .t { color:var(--ink); font:600 14px/1.35 var(--cn); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:44px; }
+.it .m { font:500 12px var(--cn); color:var(--ink3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.it .m b { color:var(--ink2); font:700 13px var(--num); }
+.tag { position:absolute; right:8px; top:10px; font:700 10.5px var(--cn); padding:1px 6px; }
+.tag.run { color:#03140C; background:var(--run); } .tag.wait { color:#1A1000; background:var(--wait); } .tag.done { color:var(--ink3); border:1px solid color-mix(in srgb, var(--fg) 16%, transparent); }
+#ctitle { position:absolute; left:50%; top:66px; transform:translateX(-50%); z-index:5; pointer-events:none; font:700 12.5px var(--disp); letter-spacing:.55em; color:var(--cy); text-shadow:0 0 12px color-mix(in srgb, var(--cy) 60%, transparent); }
+.lbl { --a:var(--claude); position:fixed; z-index:6; pointer-events:none; max-width:230px; padding:6px 10px 7px 12px; background:var(--deep); border-left:2px solid var(--a); }
+.lbl b { display:block; color:var(--ink); font:600 13px var(--cn); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.lbl span { font:600 11.5px var(--cn); color:var(--a); }
+#flow { position:absolute; left:calc(var(--lw, 344px) + 28px); right:372px; bottom:16px; top:calc(52vh + 70px); display:flex; flex-direction:column; padding:12px 16px 12px; }
+.lanes { flex:1; min-height:0; overflow-y:auto; margin-top:8px; }
+.lane { --a:var(--claude); display:flex; align-items:center; height:64px; border-bottom:1px dashed color-mix(in srgb, var(--cy) 9%, transparent); }
+.lane .who { width:96px; flex:none; display:flex; align-items:center; gap:8px; font:700 13px var(--disp); color:var(--ink); }
+.lane .who i { width:8px; height:8px; transform:rotate(45deg); background:var(--a); box-shadow:0 0 8px var(--a); flex:none; }
+.lane .who small { font:600 12px var(--num); color:var(--ink3); }
+.track { flex:1; min-width:0; display:flex; gap:6px; overflow-x:auto; padding:6px 2px; }
+.nd { --a:var(--claude); flex:none; width:176px; height:46px; padding:5px 10px 0 10px; cursor:pointer; position:relative;
+  background:linear-gradient(90deg, color-mix(in srgb,var(--a) 22%,var(--pan2)), var(--pan2)); border-left:2px solid var(--a);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 28%,transparent); transition:opacity .2s, box-shadow .2s; }
+.nd.wide { width:auto; flex:1; min-width:320px; }
+.nd b { display:block; color:var(--ink); font:600 13px/1.35 var(--cn); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.nd span { font:500 11.5px var(--cn); color:var(--ink3); white-space:nowrap; }
+.lanes.picked .nd { opacity:.45; }
+.lanes.picked .nd.sel { opacity:1; box-shadow:inset 0 0 0 1.5px var(--a), 0 0 16px color-mix(in srgb,var(--a) 55%,transparent); background:linear-gradient(90deg, color-mix(in srgb,var(--a) 40%,var(--pan2)), var(--pan2)); }
+.nd:hover { opacity:1 !important; box-shadow:inset 0 0 0 1px var(--a); }
+.nd.run::after { content:'LIVE'; position:absolute; right:6px; top:5px; font:700 9.5px var(--disp); color:#03140C; background:var(--run); padding:0 4px; }
+.nd.fail { --a:var(--fail); }
+#right { position:absolute; right:16px; top:70px; bottom:16px; width:344px; display:flex; flex-direction:column; padding:14px 16px; }
+.back { align-self:flex-start; margin-top:10px; font:700 12px var(--cn); color:var(--cy); cursor:pointer; padding:3px 10px; border:1px solid var(--line2); clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%); }
+.dh { display:flex; align-items:center; gap:10px; margin-top:12px; }
+.dh .av { width:36px; height:36px; flex:none; background:var(--img) center 6%/180% no-repeat, color-mix(in srgb, var(--fg) 4%, transparent); border:1px solid var(--a); clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%); }
+.dh h3 { flex:1; min-width:0; font:700 15.5px/1.35 var(--cn); color:var(--ink); }
+.dh .sx { font:700 11px var(--cn); padding:1px 7px; flex:none; }
+.dh .sx.run { color:#03140C; background:var(--run); } .dh .sx.done { color:var(--ink2); border:1px solid color-mix(in srgb, var(--fg) 18%, transparent); } .dh .sx.wait { color:#1A1000; background:var(--wait); }
+.ghost { margin-top:10px; font:700 12.5px var(--cn); color:var(--cy); background:transparent; border:1px solid var(--line2); padding:6px 0; cursor:pointer; clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%); }
+.ghost:hover { background:color-mix(in srgb, var(--cy) 12%, transparent); }
+.ask { margin-top:10px; padding:9px 12px; background:color-mix(in srgb, var(--cy) 5%, transparent); border-left:2px solid var(--cy); }
+.ask small { display:flex; justify-content:space-between; font:700 11px var(--disp); color:var(--cy); letter-spacing:.14em; margin-bottom:3px; }
+.ask small a { font:600 11.5px var(--cn); letter-spacing:0; color:var(--ink2); cursor:pointer; }
+.ask p { font:500 13px/1.6 var(--cn); color:var(--ink); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.ask.open p { -webkit-line-clamp:unset; display:block; max-height:200px; overflow-y:auto; }
+.kv { display:grid; grid-template-columns:repeat(var(--n,4),1fr); gap:6px; margin-top:10px; }
+.kv div { background:color-mix(in srgb, var(--fg) 3.5%, transparent); padding:7px 6px; text-align:center; }
+.kv b { display:block; font:700 19px/1.1 var(--num); color:var(--ink); }
+.kv span { font:500 11.5px var(--cn); color:var(--ink2); }
+.sec { margin-top:14px; }
+.outs { display:flex; flex-direction:column; gap:3px; margin-top:8px; }
+.orow { display:grid; grid-template-columns:38px minmax(0,1fr) auto; align-items:center; gap:8px; padding:5px 8px 5px 5px; text-align:left; cursor:pointer; border:0; color:inherit;
+  background:color-mix(in srgb, var(--fg) 3.5%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--cy) 10%, transparent); transition:background .15s, box-shadow .15s, transform .15s; }
+.orow:hover { background:color-mix(in srgb, var(--cy) 10%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--cy) 40%, transparent), inset 2px 0 0 var(--cy); transform:translateX(2px); }
+.oext { --e:var(--ink3); font:700 9.5px/18px var(--num); font-style:normal; letter-spacing:.04em; text-align:center; color:var(--e); background:color-mix(in srgb, var(--e) 14%, transparent); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--e) 45%, transparent); clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,0 100%); }
+.orow b { font:600 12.5px var(--cn); color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.orow span { font:500 11px var(--cn); color:var(--ink3); white-space:nowrap; max-width:120px; overflow:hidden; text-overflow:ellipsis; }
+.o-more { margin-top:2px; font:600 11.5px var(--cn); color:var(--cy); cursor:pointer; padding:3px 2px; }
+.o-more:hover { text-decoration:underline; }
+html.light .oext { --e:#3A5578; }
+.steps { flex:1; min-height:0; overflow-y:auto; margin-top:6px; }
+.sg { display:grid; grid-template-columns:40px 1fr; gap:8px; padding:8px 0; border-bottom:1px solid color-mix(in srgb, var(--fg) 4.5%, transparent); }
+.sg time { font:600 12.5px var(--num); color:var(--ink3); padding-top:2px; }
+.sg p { font:500 12.5px/1.6 var(--cn); color:var(--ink); }
+.sg p.user { color:var(--user); } .sg p small { font:700 10.5px var(--cn); color:var(--wait); background:color-mix(in srgb, var(--wait) 12%, transparent); padding:0 5px; margin-right:6px; }
+.sg-t { margin-top:4px; font:600 11.5px var(--cn); color:var(--cy); cursor:pointer; display:inline-block; background:color-mix(in srgb, var(--cy) 7%, transparent); padding:1px 8px; }
+.sg-t b { margin-right:5px; font-weight:700; } .sg-t:hover { background:color-mix(in srgb, var(--cy) 16%, transparent); }
+.sg-t.err { color:var(--fail); background:color-mix(in srgb, var(--fail) 10%, transparent); } .sg-t em { font-style:normal; }
+.sg.tools .sg-t { margin-top:0; }
+.sg-d { margin-top:5px; padding-left:8px; border-left:1px solid var(--line); }
+.sg-d div { display:grid; grid-template-columns:36px 34px 1fr; gap:6px; font:500 11.5px/1.5 var(--cn); color:var(--ink3); padding:2px 0; }
+.sg-d time { font:600 11px var(--num); } .sg-d em { font-style:normal; color:var(--cy); font-size:10.5px; }
+
+.st { display:grid; grid-template-columns:40px 40px 1fr; gap:6px; padding:7px 0; border-bottom:1px solid color-mix(in srgb, var(--fg) 4.5%, transparent); font:500 12.5px/1.5 var(--cn); color:var(--ink2); }
+.st time { font:600 12.5px var(--num); color:var(--ink3); padding-top:1px; }
+.st em { font:600 11px var(--cn); font-style:normal; color:var(--cy); background:color-mix(in srgb, var(--cy) 8%, transparent); text-align:center; height:19px; line-height:19px; margin-top:1px; }
+.st.say { color:var(--ink); } .st.say em { color:var(--ink); background:color-mix(in srgb, var(--fg) 8%, transparent); }
+.st.err { color:var(--fail); } .st.err em { color:var(--fail); background:color-mix(in srgb, var(--fail) 12%, transparent); }
+
+/* 项目大脑（右侧详情里） */
+.pb { margin-top:12px; padding:10px 12px; background:linear-gradient(135deg, color-mix(in srgb, var(--gemini) 8%, transparent), color-mix(in srgb, var(--cy) 4%, transparent)); border:1px solid color-mix(in srgb, var(--gemini) 25%, transparent); }
+.pb .ttl b { color:var(--gem-ink); }
+.pb-k { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+.pb-k span { font:600 11.5px var(--cn); color:var(--ink); background:color-mix(in srgb, var(--fg) 5%, transparent); padding:2px 8px; display:inline-flex; align-items:center; gap:5px; }
+.pb-k span i { width:6px; height:6px; transform:rotate(45deg); }
+.pb-e { margin-top:7px; font:500 12.5px/1.5 var(--cn); color:var(--ink2); }
+.pb-e div { display:flex; gap:8px; padding:2px 0; } .pb-e div b { flex:1; min-width:0; font-weight:500; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .pb-e div em { font-style:normal; color:var(--ink3); font-size:11.5px; flex:none; }
+.pb-s { display:flex; gap:5px; flex-wrap:wrap; margin-top:8px; align-items:center; }
+.pb-s small { font:700 10.5px var(--disp); color:var(--ink3); letter-spacing:.12em; margin-right:2px; }
+.pb-s span { font:600 11.5px var(--num); color:var(--gem-ink); border:1px solid color-mix(in srgb, var(--gemini) 40%, transparent); padding:0 7px; clip-path:polygon(0 0,calc(100% - 5px) 0,100% 5px,100% 100%,0 100%); }
+.pb-s span.used { color:#03140C; background:var(--run); border-color:var(--run); }
+.pb-u { margin-top:8px; padding-top:7px; border-top:1px dashed color-mix(in srgb, var(--gemini) 25%, transparent); font:500 12px var(--cn); color:var(--ink2); }
+.pb-u b { color:var(--run); font-weight:600; }
+.pb-none { margin-top:6px; font:500 12px/1.6 var(--cn); color:var(--ink3); }
+
+/* 空态说明：没有任务 / 没选中任务时，中下和右侧两块面板里说清这里是干什么的、怎么开始（以前是两块空黑框） */
+.emp { margin:auto; max-width:480px; padding:8px 6px; text-align:center; }
+.emp b { display:block; font:700 14px/1.5 var(--cn); color:var(--ink); }
+.emp p { margin-top:7px; font:500 12.5px/1.75 var(--cn); color:var(--ink3); }
+.emp p em { font-style:normal; font-weight:700; color:var(--ink2); }
+.emp .ghost { margin-top:14px; padding:7px 18px; }
+#right .emp { margin:auto 0; text-align:left; }
+.opw .ql em.nil { font:600 11px var(--cn); color:var(--ink3); }
+
+/* 全站统一顶栏 + 组件（和 hud.css 同一套） */
+.tabs { display:flex; gap:2px; margin-left:6px; }
+.tabs a { font:700 12.5px var(--cn); color:var(--ink3); padding:5px 14px; clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,0 100%); background:color-mix(in srgb, var(--cy) 4%, transparent); }
+.tabs a small { font:600 10.5px var(--num); margin-left:6px; opacity:.6; }
+.tabs a.on { color:var(--ink); background:color-mix(in srgb, var(--cy) 16%, transparent); box-shadow:inset 0 -2px 0 var(--cy); }
+.clock { font:600 17px var(--num); color:var(--ink); padding-left:16px; border-left:1px solid var(--line); }
+.tools { display:flex; align-items:center; gap:8px; padding-left:14px; border-left:1px solid var(--line); }
+.seg3 { display:flex; padding:2px; gap:2px; background:color-mix(in srgb, var(--fg) 4%, transparent); box-shadow:inset 0 0 0 1px var(--line); }
+.seg3 span { font:600 11.5px var(--cn); color:var(--ink3); padding:2px 8px; } .seg3 span.on { color:var(--ink); background:color-mix(in srgb, var(--cy) 18%, transparent); }
+.find { font:600 12px var(--cn); color:var(--ink2); padding:4px 10px; box-shadow:inset 0 0 0 1px var(--line); white-space:nowrap; }
+.find small { font:600 10.5px var(--num); color:var(--ink3); margin-left:6px; }
+.kp div { padding:0 14px; } .kp b { font-size:22px; }
+.ttl { flex-wrap:nowrap; }
+.ttl > span { order:1; font:700 14px var(--cn) !important; color:var(--ink); }
+.ttl > span::before { content:'// '; color:var(--cy); font-family:var(--disp); }
+.ttl b { order:2; font:600 10px var(--disp) !important; letter-spacing:.16em; color:var(--ink3) !important; opacity:.7; }
+.ttl b::before { content:'' !important; }
+.ttl i { order:3; }
+.ghost { color:#fff !important; background:linear-gradient(90deg,#F47A3C,#E4512A) !important; border:0 !important; box-shadow:0 0 18px rgba(255,120,70,.35); }
+.msq::placeholder { color:var(--ink3); } .msq:focus { box-shadow:inset 0 0 0 1px var(--cy) !important; }
+.msq { display:block; width:calc(100% - 32px); border:0; outline:0; color:var(--ink); margin:0 16px 4px; font:500 12.5px var(--cn); color:var(--ink3); background:color-mix(in srgb, var(--fg) 3%, transparent); box-shadow:inset 0 0 0 1px var(--line); padding:5px 10px; }
+
+body.embed #top { display:none; }
+body.embed #left, body.embed #right { top:14px; }
+body.embed #ctitle { top:10px; }
+body.embed #flow { top:calc(52vh + 14px); }
+.ghost { cursor:pointer; }
+
+#flow .ttl { flex-wrap:nowrap; white-space:nowrap; } #flow .ttl > i { overflow:hidden; text-overflow:ellipsis; min-width:0; }
+@media (max-width: 1300px) { #flow .ttl > i { display:none; } }
+.nd.run b { padding-right:34px; }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<div id="gl"></div><div id="holo"></div><div class="grid"></div><canvas id="fxb"></canvas><canvas id="fx"></canvas>
+<div class="ui">
+  <div class="ch" id="top" style="--c:12px"></div>
+  <div id="left">
+    <div id="ops"></div>
+    <div class="ch" id="list"><div class="ttl"><b>MISSIONS</b><span>全部任务</span><i id="cnt"></i></div>
+      <div class="flt" id="flt"></div><input class="msq" id="msq" placeholder="⌕ 搜任务、项目" spellcheck="false"><div class="items" id="items"></div></div>
+  </div>
+  <div id="ctitle">NEURAL CORE</div>
+  <div class="ch" id="flow"></div>
+  <div class="ch" id="right"></div>
+</div>
+<script>window.TOP_MANUAL = true;</script><script src="hud-top.js"></script><script src="brain.js"></script>
+<script type="module">
+import { createCore } from './core.js'; import { createFUI } from './fui.js';
+const EMBED = window.parent !== window; if (EMBED) document.body.classList.add('embed');
+const TOKEN = (() => { try { return parent.APP_TOKEN || ''; } catch (e) { return ''; } })();
+const get = u => fetch(u, { headers: { 'X-App-Token': TOKEN } }).then(r => r.ok ? r.json() : Promise.reject(r.status));
+let T = [], ST = {}; const DT = {};
+async function pull() {
+  const [a, b] = await Promise.allSettled([get('/api/tasks'), get('/api/state')]);
+  if (a.status === 'fulfilled') T = a.value.tasks || [];
+  if (b.status === 'fulfilled') ST = b.value || {};
+}
+window.SNAP_BRAIN = {};
+async function loadBrain(project) {
+  if (!project || window.SNAP_BRAIN[project]) return;
+  try { window.SNAP_BRAIN[project] = await get('/api/ws/brain?path=' + encodeURIComponent(project)); } catch (e) { window.SNAP_BRAIN[project] = null; }
+}
+async function loadDetail(id, force) {
+  if (!id) return;
+  const t = T.find(x => x.id === id); if (t?.project) loadBrain(t.project).then(() => { if (sel === id && !kid) detail(); });
+  if (DT[id] && !force) return;
+  try { DT[id] = await get('/api/tasks/' + encodeURIComponent(id)); } catch (e) { return; }
+  if (sel === id) { flow(); detail(); }
+}
+const AG = { claude:['Claude', 'var(--claude)', '#FF8A4C', 0, 'char/claude.png'], 'claude-sub':['子代理', 'var(--claude)', '#FF8A4C', 0, 'char/claude.png'], codex:['Codex', 'var(--codex)', '#4FA3FF', 1, 'char/codex.png'],
+  gemini:['Gemini', 'var(--gemini)', '#B07CFF', 2, 'char/gemini.png'], grok:['Grok', 'var(--grok)', '#E2B55E', 3, 'char/grok.png'], grokbuild:['Grok', 'var(--grok)', '#E2B55E', 3, 'char/grok.png'], 'grok-auto':['Grok', 'var(--grok)', '#9AA6B8', null, ''], chatcut:['ChatCut', '#F45D9A', '#F45D9A', null, ''] };
+const ag = a => AG[a] || [esc(a || '?'), 'var(--ink3)', '#888', null, ''];
+const fmt = n => n >= 1e8 ? (n / 1e8).toFixed(2) + '亿' : n >= 1e4 ? Math.round(n / 1e4).toLocaleString() + '万' : String(n);
+const hm = t => new Date(t * 1000).toLocaleTimeString('zh-CN', { hour:'2-digit', minute:'2-digit', hour12:false });
+const dur = s => s < 60 ? Math.round(s) + '秒' : s < 3600 ? Math.round(s / 60) + '分' : s < 86400 * 2 ? (s / 3600).toFixed(1) + 'h' : Math.round(s / 86400) + '天';
+const isRun = t => t.status === 'running', isWait = t => /wait|approval/.test(t.status);
+const real = t => (t.steps_n || 0) > 6 || (t.children_n || 0) > 0;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+const tidy = s => String(s || '').replace(/[#*`>]+/g, ' ').replace(/\/(Volumes|Users|private)\/\S+/g, '…').replace(/\s+/g, ' ').trim();
+const short = (s, n = 16) => { let x = tidy(s).replace(/^(我要一个|我想要一个|我想做一个|我想做|我想要|帮我|请你|请)/, ''); x = x.split(/[，。！？：:；\n]/)[0].trim() || x; return x.length > n ? x.slice(0, n) + '…' : x; };
+const ask = s => tidy(s).replace(/^你是[^。]*。\s*/, '');
+const VERB = { Bash:'执行', Read:'读取', Edit:'修改', MultiEdit:'修改', Write:'写入', Grep:'搜索', Glob:'查找', WebFetch:'网页', WebSearch:'搜索', Agent:'派活', Task:'派活', TodoWrite:'待办', Skill:'技能', NotebookEdit:'修改', exec_command:'执行', shell:'执行', local_shell:'执行', apply_patch:'修改', read_file:'读取', write_file:'写入', web_search:'搜索', view_image:'看图', update_plan:'计划', run_shell_command:'执行', replace:'修改', read_many_files:'读取', google_web_search:'搜索' };
+const stepTxt = s => tidy(s).replace(/^(读网页|跑命令|读|改|写|搜|查找|搜索)\s*/, '');
+let filter = 'all', sel = null, kid = null, askOpen = false; const openSteps = new Set();
+const noTask = () => !T.some(real);   // 一个能列出来的任务都没有（新用户）
+
+const KCOL = { decision:'var(--run)', todo:'var(--wait)', dead_end:'var(--fail)', artifact:'var(--codex)', note:'var(--ink3)' };
+const KS = { decision:'已定', todo:'待办', dead_end:'踩坑', artifact:'文件', note:'备注' };
+const DEMO_BRAIN = new URLSearchParams(location.search).get('demo') === 'brain';
+function brainOf(project) {
+  const b = (window.SNAP_BRAIN || {})[project];
+  if (!DEMO_BRAIN) return b;
+  const now = Date.now() / 1000;
+  return { entries:[
+      { kind:'decision', text:'额度数据只读官方接口，不碰 Antigravity 的 CSRF 令牌', by:'你', t:now - 86400 },
+      { kind:'decision', text:'面板改完一律跑 install.sh，再截图验收', by:'Claude', t:now - 7200 },
+      { kind:'todo', text:'Codex 后台调 MCP 工具要人点同意，等用户改配置', by:'Codex', t:now - 3600 },
+      { kind:'dead_end', text:'agy 在沙箱里打不开本机端口，验收截图只能 Claude 做', by:'Gemini', t:now - 50000 },
+      { kind:'artifact', text:'主题文件在 themes/<id>/，壁纸原图在 设计评审/主题/壁纸/', by:'Claude', t:now - 40000 } ],
+    skills:[ { name:'panel-screenshot', desc:'改完面板截图验收' }, { name:'theme-forge', desc:'按壁纸调主题配色' }, { name:'release-check', desc:'发版前检查清单' } ] };
+}
+// 这次用到了什么：Claude 的「用技能 xxx」、读到 Skill 文件、调用 project_memory_*
+function usage(steps, skills) {
+  const used = new Set(); let mr = 0, mw = 0;
+  for (const st of steps || []) { const t = (st.text || '') + ' ' + (st.detail || '');
+    const m = t.match(/用技能\s+([\w-]+)/); if (m) used.add(m[1]);
+    for (const s of skills) if (t.includes('skills/' + s.name)) used.add(s.name);
+    if (/project_memory_read/.test(t)) mr++; if (/project_memory_write/.test(t)) mw++; }
+  if (DEMO_BRAIN && steps?.length) { used.add('panel-screenshot'); mr = mr || 1; mw = mw || 2; }
+  return { used, mr, mw };
+}
+function brainBlock(t, steps) {
+  const b = brainOf(t.project), name = (t.project || '').split('/').pop() || '（不在项目里）';
+  if (!t.project) return `<div class="pb"><div class="ttl"><b>PROJECT BRAIN</b><span>项目大脑</span></div><div class="pb-none">这个任务不在任何项目里，没有项目记忆和 Skill。</div></div>`;
+  const ent = (b?.entries || []).filter(e => !e.done), sk = b?.skills || [];
+  if (!ent.length && !sk.length) return `<div class="pb"><div class="ttl"><b>PROJECT BRAIN</b><span>项目大脑</span><i>${esc(name)}</i></div><div class="pb-none">这个项目还没有共享记忆和 Skill。Agent 干活时会自己记，也可以在项目页的「项目大脑」里加。</div></div>`;
+  const cnt = Object.keys(KS).map(k => [k, ent.filter(e => e.kind === k).length]).filter(x => x[1]);
+  const u = usage(steps, sk);
+  const recent = [...ent].sort((a, b) => b.t - a.t).slice(0, 3);
+  return `<div class="pb"><div class="ttl"><b>PROJECT BRAIN</b><span>项目大脑</span><i>${esc(name)}</i></div>
+    <div class="pb-k">${cnt.map(([k, n]) => `<span><i style="background:${KCOL[k]}"></i>${KS[k]} ${n}</span>`).join('')}</div>
+    <div class="pb-e">${recent.map(e => `<div><b>${esc(e.text)}</b><em>${esc(e.by)}</em></div>`).join('')}</div>
+    ${sk.length ? `<div class="pb-s"><small>SKILL</small>${sk.map(s => `<span class="${u.used.has(s.name) ? 'used' : ''}" title="${esc(s.desc)}">${esc(s.name)}</span>`).join('')}</div>` : ''}
+    <div class="pb-u">${u.used.size || u.mr || u.mw ? `这次用到：${[...u.used].map(n => `<b>${esc(n)}</b>`).join('、')}${u.used.size ? ' · ' : ''}${u.mr ? `读了项目记忆 ${u.mr} 次` : ''}${u.mr && u.mw ? ' · ' : ''}${u.mw ? `记了 <b>${u.mw}</b> 条` : ''}` : '这次没有用到项目记忆和 Skill'}</div></div>`;
+}
+
+
+function top() {
+  const r = T.filter(isRun).length, w = T.filter(isWait).length, u = ST.usage || {};
+  const today = ['claude', 'codex', 'gemini'].reduce((s, a) => s + ((u[a] || {}).today || 0), 0);
+  window.TOP_STATE = w ? `<div class="alert" id="al">⚠ ${w} 项等你拍板</div>` : `<div class="sync"><i></i>3 秒同步 · 一切正常</div>`;
+  window.TOP_KPI = [[r, '在跑'], [w, '等你', w ? 'w' : ''], [fmt(today), '今日 token']];
+  document.body.dataset.tab = 'tasks'; renderTop();
+  document.getElementById('al')?.addEventListener('click', () => { filter = 'wait'; list(); });
+}
+function ops() {
+  const q = ST.quota || {};
+  const who = ['claude', 'codex', 'gemini', ...((q.grokbuild || q.grok) ? ['grokbuild'] : [])];   // 第四位：Grok
+  document.getElementById('ops').style.setProperty('--n', who.length);
+  document.documentElement.style.setProperty('--lw', Math.max(344, Math.round(who.length * 109.3 + (who.length - 1) * 8)) + 'px');
+  document.getElementById('ops').innerHTML = who.map((a, i) => {
+    const ws = (((a === 'grokbuild' ? (q.grokbuild || q.grok) : q[a]) || {}).windows || []).filter(x => x.minutes || x.resets), w = ws.slice().sort((x, y) => (y.used || 0) - (x.used || 0))[0] || {}, none = !ws.length, left = none ? 0 : Math.max(0, 100 - (w.used || 0)), on = T.some(t => (t.agent === a || (a === 'grokbuild' && t.agent === 'grok')) && isRun(t));
+    const lab = (w.label || '额度').replace('Gemini 模型 · ', '').replace(' 模型', '').replace(/(\d+)\s*小时/, '$1h');
+    return `<div class="opw ${on ? 'on' : ''}" data-a="${a}" style="--a:${ag(a)[1]};--img:url(${ag(a)[4]})"><div class="ch card"><div class="big">0${i + 1}</div></div><div class="pic"></div>
+      <div class="foot"><div class="nm">${ag(a)[0].toUpperCase()}<span class="ost">${on ? '在跑' : '待命'}</span></div><div class="qb"><b style="width:${left}%"></b></div><div class="ql">${none ? '额度<em class="nil">还没数据</em>' : `${esc(lab)} 剩<em>${Math.round(left)}%</em>`}</div></div></div>`; }).join('');   // 没拿到额度数据：空条 +「还没数据」（以前当成用了 0%，画满格写「剩 100%」）
+  document.querySelectorAll('.opw').forEach(el => el.onclick = () => { filter = filter === el.dataset.a ? 'all' : el.dataset.a; list(); });
+}
+function list() {
+  const F = [['all', '全部'], ['run', '在跑'], ['wait', '等你']];
+  document.getElementById('flt').innerHTML = F.map(([k, l]) => `<button class="${filter === k ? 'on' : ''}" data-k="${k}">${l}</button>`).join('') + (AG[filter] ? `<button class="on" data-k="all">仅看 ${ag(filter)[0]} ×</button>` : '');
+  document.querySelectorAll('#flt button').forEach(b => b.onclick = () => { filter = b.dataset.k; list(); });
+  document.querySelectorAll('.opw').forEach(el => el.classList.toggle('sel', el.dataset.a === filter));
+  let ts = T.filter(real);
+  const q = (document.getElementById('msq')?.value || '').trim().toLowerCase();
+  if (q) ts = ts.filter(t => ((t.title || '') + ' ' + (t.project || '') + ' ' + ag(t.agent)[0]).toLowerCase().includes(q));
+  if (filter === 'run') ts = ts.filter(isRun); else if (filter === 'wait') ts = ts.filter(isWait); else if (AG[filter]) ts = ts.filter(t => t.agent === filter);
+  ts.sort((a, b) => (isRun(b) - isRun(a)) || b.t1 - a.t1);
+  const day = t => { const d = (Date.now() / 1000 - t.t1) / 86400; return isRun(t) ? '正在跑' : d < 1 ? '今天' : d < 2 ? '昨天' : '更早'; };
+  let html = '', g = '';
+  for (const t of ts) { const k = day(t); if (k !== g) { html += `<div class="gh">${k}</div>`; g = k; }
+    const s = isWait(t) ? ['wait', '等你'] : isRun(t) ? ['run', '在跑'] : ['done', '完成'];
+    html += `<div class="it ${sel === t.id ? 'sel' : ''}" data-id="${esc(t.id)}" style="--a:${ag(t.agent)[1]}"><div class="t">${esc(short(t.title, 20))}</div>
+      <div class="m">${ag(t.agent)[0]} · 子任务 <b>${t.children_n || 0}</b> · <b>${fmt(t.tokens || 0)}</b> token · ${hm(t.t1)}</div><span class="tag ${s[0]}">${s[1]}</span></div>`; }
+  document.getElementById('items').innerHTML = html || `<div class="gh">${noTask() ? '还没有任务' : '没有符合的任务'}</div>`;
+  document.getElementById('cnt').textContent = ts.length + ' 项';
+  document.querySelectorAll('.it').forEach(el => el.onclick = () => select(el.dataset.id));
+}
+function select(id) { sel = id; kid = null; askOpen = false; list(); flow(); detail(); const t = T.find(x => x.id === id); core.select(ag(t?.agent)[3]); loadDetail(id); }
+// 一组标题的公共前缀（至少 6 个字才去，去掉后不能是空的）
+function trimCommon(list) {
+  if (list.length < 2) return list.map(x => x);
+  let pre = list[0];
+  for (const x of list) { let i = 0; while (i < pre.length && i < x.length && pre[i] === x[i]) i++; pre = pre.slice(0, i); }
+  pre = pre.replace(/[^\s，。、：:；·\-—_／/]*$/, '');   // 退到最近的分隔处，别把词切一半
+  return pre.length >= 6 ? list.map(x => (x.slice(pre.length).trim() || x)) : list.map(x => x);
+}
+function lanesOf(t, d) {
+  const kids = (d && d.children) || [];
+  const L = [['总调度', t.agent, [{ title:stepTxt(t.last_text || '') || short(t.title, 24), meta:`${t.steps_n || 0} 步 · ${dur(t.t1 - t.t0)}`, status:t.status, _main:true }]]];
+  for (const a of ['claude-sub', 'codex', 'gemini', 'grokbuild', 'chatcut', 'grok']) { const ks = kids.filter(k => k.agent === a).sort((x, y) => x.t0 - y.t0); if (ks.length) L.push([a === 'claude-sub' ? '子代理' : ag(a)[0], a, ks]); }
+  return L;
+}
+function flow() {
+  const t = T.find(x => x.id === sel), d = DT[sel], el = document.getElementById('flow');
+  if (!t) { el.innerHTML = `<div class="ttl"><b>MISSION FLOW</b><span>任务进展</span></div><div class="lanes" style="display:grid;place-items:center"><div class="emp">${noTask()
+      ? '<b>这里会排出一个任务是怎么一步步做下来的</b><p>派给了哪位 AI 帮手、拆成了哪些子任务、每一格做到哪一步，按时间从左到右排开，点一格看详情。</p><p>现在还没有任务，派出第一个之后这里就有内容了（怎么派看右边）。</p>'
+      : '<b>在左边点一个任务</b><p>这里会排出它派给了谁、拆成了哪些子任务、每一格做到哪一步。</p>'}</div></div>`; return; }
+  const L = lanesOf(t, d), nk = (d?.children || []).length;
+  // 跟左右相邻的卡片比：开头一样的那段（「读 给Codex-角色主题…」）去掉，只显示能区分的部分
+  for (const [, , ks] of L) {
+    const ts = ks.map(k => tidy(k.title || ''));
+    const cp = (a, b) => { let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++; return i; };
+    ks.forEach((k, i) => { if (k._main) return;
+      let n = Math.max(i > 0 ? cp(ts[i], ts[i - 1]) : 0, i < ts.length - 1 ? cp(ts[i], ts[i + 1]) : 0);
+      if (n >= 6) { const head = ts[i].slice(0, n).replace(/[^\s，。、：:；·\-—_／/]*$/, ''); const tail = ts[i].slice(head.length).trim(); k._show = tail ? '…' + tail : ts[i]; } else k._show = ts[i]; });
+  }
+  el.innerHTML = `<div class="ttl"><b>MISSION FLOW</b><span>任务进展</span><i>${nk ? `${nk} 个子任务 · 每条横向滑动 · 点一格看详情` : '点格子看详情'}</i></div>
+    ${d ? `<div class="lanes ${kid ? 'picked' : ''}">${L.map(([nm, a, ks]) => `<div class="lane" style="--a:${ag(a)[1]}"><div class="who"><i></i>${nm}<small>×${ks.length}</small></div><div class="track">${ks.map((k, i) =>
+      `<div class="nd ${k._main ? 'wide' : ''} ${k.status === 'running' ? 'run' : ''} ${k.status === 'failed' ? 'fail' : ''} ${kid === a + ':' + i ? 'sel' : ''}" data-k="${a}:${i}" style="--a:${ag(a)[1]}" title="${esc(k.title)}">
+        <b>${esc(k._main ? k.title : short(k._show || k.title, 13))}</b><span>${k._main ? k.meta : `${k.round ? '第' + k.round + '轮 · ' : ''}${dur((k.t1 || k.t0) - k.t0)} · ${fmt(k.tokens || 0)}`}</span></div>`).join('')}</div></div>`).join('')}</div>`
+      : `<div class="lanes" style="display:grid;place-items:center;color:var(--ink3)">正在读取这个任务的每一步…</div>`}`;
+  el.querySelectorAll('.nd').forEach(n => n.onclick = () => { if (n.dataset.k.endsWith(':0') && n.classList.contains('wide')) { kid = null; } else kid = kid === n.dataset.k ? null : n.dataset.k; askOpen = false; flow(); detail(); });
+  // 换了任务 / 选了别的格子：滚到在跑的（没有就最新的）；只是定时刷新：保持你自己滚到的位置
+  const key = sel + '|' + (kid || '');
+  el.querySelectorAll('.track').forEach((tr, i) => {
+    if (flow._key === key && flow._pos?.[i] != null) { tr.scrollLeft = flow._pos[i]; return; }
+    const s = tr.querySelector('.nd.sel') || tr.querySelector('.nd.run') || tr.lastElementChild; if (s) tr.scrollLeft = Math.max(0, s.offsetLeft - tr.clientWidth + s.offsetWidth + 20);
+  });
+  flow._key = key; flow._pos = [...el.querySelectorAll('.track')].map(tr => tr.scrollLeft);
+  el.querySelectorAll('.track').forEach((tr, i) => tr.addEventListener('scroll', () => { flow._pos[i] = tr.scrollLeft; }, { passive: true }));
+}
+
+// 产出文件行：最新的几份，类型色块 + 名字 + 文件夹 + 多久前；点一下在工作台里打开
+const EXTC = { png:'#3DF2A8', jpg:'#3DF2A8', jpeg:'#3DF2A8', webp:'#3DF2A8', gif:'#3DF2A8', svg:'#3DF2A8', mp4:'#FF6FAE', mov:'#FF6FAE', webm:'#FF6FAE', mp3:'#FF6FAE', wav:'#FF6FAE',
+  md:'#6FB7FF', txt:'#6FB7FF', pdf:'#FF8A4C', doc:'#6FB7FF', docx:'#6FB7FF', py:'#FFC145', js:'#FFC145', mjs:'#FFC145', ts:'#FFC145', css:'#B07CFF', html:'#FF8A4C', json:'#4CD6C9', csv:'#4CD6C9', xlsx:'#4CD6C9', swift:'#FF8A4C', sh:'#9AA6B8' };
+const ago2 = t => { if (!t) return ''; const x = Date.now() / 1000 - t; return x < 60 ? '刚刚' : x < 3600 ? Math.round(x / 60) + ' 分前' : x < 86400 ? Math.round(x / 3600) + ' 时前' : Math.round(x / 86400) + ' 天前'; };
+function fileRows(list, n) {
+  const seenP = new Set(), rows = [];
+  for (const o of [...list].sort((a, b) => (b.t || 0) - (a.t || 0))) { const p = String(o.path || o); if (seenP.has(p)) continue; seenP.add(p); rows.push({ p, t: o.t }); if (rows.length >= n) break; }
+  return rows.map(({ p, t }) => { const nm = p.split('/').pop(), ext = (nm.includes('.') ? nm.split('.').pop() : '').toLowerCase(), dir = p.split('/').slice(-2, -1)[0] || '';
+    return `<button class="orow" data-path="${esc(p)}" title="${esc(p)}"><i class="oext" style="--e:${EXTC[ext] || 'var(--ink3)'}">${esc((ext || 'FILE').slice(0, 4).toUpperCase())}</i><b>${esc(nm)}</b><span>${esc(dir)}${t ? ' · ' + ago2(t) : ''}</span></button>`; }).join('');
+}
+function detail() {
+  const t = T.find(x => x.id === sel), d = DT[sel] || {}, el = document.getElementById('right');
+  const dkey = sel + '|' + (kid || ''), keepSc = detail._key === dkey ? el.querySelector('.steps')?.scrollTop || 0 : 0; detail._key = dkey;
+  if (!t) { el.innerHTML = `<div class="ttl"><b>DETAIL</b><span>任务详情</span></div><div class="emp">${noTask()
+      ? `<b>这是「全部任务」大屏</b><p>所有项目里 AI 帮手做过的、正在做的任务都汇总在这一页：左边是任务列表，中间是选中任务的进展，这一栏是它的需求、用时、产出文件和每一步。</p>
+        <p><em>怎么开始第一个任务：</em>回「工作台」（⌘1），在对话框里说一句你想做的事，或者按 ⌘L 派一个新任务。任务做了几步之后会自动出现在这里（只聊一两句的短对话不列）。</p>
+        ${EMBED ? '<button class="ghost" id="gowork">回工作台，派第一个任务 →</button>' : ''}`
+      : '<b>在左边点一个任务</b><p>这里显示它的需求、用时、产出文件和每一步。</p>'}</div>`;
+    document.getElementById('gowork')?.addEventListener('click', () => { try { parent.setMode?.('work'); } catch (e) {} });   // 外面的工作台和这页同源，直接让它切回 ⌘1
+    return; }
+  let who = t.agent, title = short(t.title, 30), req = ask(d.prompt || t.title), steps = d.steps || [], status = t.status;
+  let outs = (d.outputs || []).map(o => String(o.path || o)), stats = [[dur(t.t1 - t.t0), '用时'], [t.steps_n || 0, '步'], [fmt(t.tokens || 0), 'token'], [(d.outputs ? new Set(d.outputs.map(o => String(o.path || o))).size : t.outputs_n) || 0, '产出']];
+  if (kid) { const [a, i] = kid.split(':'), L = lanesOf(t, DT[sel]).find(x => x[1] === a && !x[2][0]._main), k = L && L[2][+i];
+    if (k) { who = k.agent; title = short(k.title, 30); req = ask(k.prompt || k.title); steps = k.steps || []; status = k.status; outs = Object.keys(k.files || {});
+      stats = [[dur((k.t1 || k.t0) - k.t0), '用时'], [k.steps_n || steps.length, '步'], [fmt(k.tokens || 0), 'token']]; } }
+  const seen = new Map(); outs.forEach(p => { const b = p.split('/').pop(); seen.set(b, (seen.get(b) || 0) + 1); });
+  const uniq = [...new Set(outs)].map(p => { const parts = p.split('/'), b = parts.pop(); return seen.get(b) > 1 ? (parts.pop() || '') + '/' + b : b; }).filter((v, i, a) => a.indexOf(v) === i);
+  if (!kid && d.outputs) stats[3][0] = uniq.length;   // 和下面「产出文件 N 个」同一个数
+  const A = ag(who), sx = isWait({ status }) ? ['wait', '等你'] : status === 'running' ? ['run', '在跑'] : ['done', '已完成'];
+  // 每一步：以 Agent 的回复 / 你的需求为主行，中间的工具调用折成一行「执行 3 · 读取 2」，点开看原文
+  const groups = [];
+  for (const st of steps.filter(x => !/本轮结束/.test(x.text || '') && x.kind !== 'mark')) {
+    if (st.kind === 'say' || st.kind === 'user') groups.push({ head: st, tools: [] });
+    else { const g = groups[groups.length - 1]; if (g && !g.head) g.tools.push(st); else groups.push({ head: null, tools: [st] }); }
+  }
+  // 回复前面那串工具，归到这条回复里（它是这些动作的结论）
+  const merged = [];
+  for (const g of groups) { const prev = merged[merged.length - 1]; if (g.head?.kind === 'say' && prev && !prev.head) { prev.head = g.head; } else merged.push(g); }
+  const rows = merged.slice(-40).reverse();
+  const toolLine = ts => { const c = {}; for (const x of ts) { const v = VERB[x.tool] || '工具'; c[v] = (c[v] || 0) + 1; } return Object.entries(c).map(([v, n]) => `${v} ${n}`).join(' · '); };
+  el.innerHTML = `<div class="ttl"><b>${kid ? 'SUBTASK' : 'DETAIL'}</b><span>${kid ? '子任务详情' : '任务详情'}</span><i>${A[0]}</i></div>
+    ${kid ? `<div class="back" id="back">← 返回整个任务</div>` : ''}
+    <div class="dh" style="--a:${A[1]};--img:url(${A[4] || 'char/claude.png'})"><div class="av"></div><h3>${esc(title)}</h3><span class="sx ${sx[0]}">${sx[1]}</span></div>
+    ${kid ? '' : `<button class="ghost">进入任务工作台 →</button>`}
+    <div class="ask ${askOpen ? 'open' : ''}"><small>REQUEST · 需求 ${req.length > 70 ? `<a id="ex">${askOpen ? '收起' : '展开全部'}</a>` : ''}</small><p>${esc(req)}</p></div>
+    <div class="kv" style="--n:${stats.length}">${stats.map(([v, n]) => `<div><b>${v}</b><span>${n}</span></div>`).join('')}</div>
+    ${brainBlock(t, steps)}
+    ${uniq.length ? `<div class="sec"><div class="ttl"><b>OUTPUTS</b><span>产出文件</span><i>${uniq.length} 个</i></div><div class="outs">${fileRows(kid ? outs.map(p => ({ path: p })) : (d.outputs || []), 4)}${uniq.length > 4 ? `<a class="o-more" data-open-task="1">全部 ${uniq.length} 个 · 去任务工作台看 ›</a>` : ''}</div></div>` : ''}
+    <div class="sec"><div class="ttl"><b>STEPS</b><span>每一步</span><i>最近 ${rows.length} 轮动作</i></div></div>
+    <div class="steps">${rows.map((g, i) => { const hd = g.head, err = g.tools.some(x => x.error), open = openSteps.has((hd || g.tools[0])?.t + ':' + i);
+      const k = (hd || g.tools[0])?.t + ':' + i;
+      const tl = g.tools.length ? `<div class="sg-t ${err ? 'err' : ''}" data-k="${k}"><b>${open ? '▾' : '▸'}</b>${toolLine(g.tools)}${err ? ' · <em>有出错</em>' : ''}</div>` : '';
+      const det = open ? `<div class="sg-d">${g.tools.slice(-30).map(x => `<div><time>${hm(x.t)}</time><em>${VERB[x.tool] || '工具'}</em><span>${esc(stepTxt(x.text).slice(0, 120))}</span></div>`).join('')}</div>` : '';
+      const main = hd ? `<p class="${hd.kind}">${hd.kind === 'user' ? '<small>你说</small>' : ''}${esc(tidy(hd.text).slice(0, 160))}</p>` : '';
+      return `<div class="sg ${hd ? hd.kind : 'tools'}"><time>${hm((hd || g.tools[g.tools.length - 1]).t)}</time><div>${main}${tl}${det}</div></div>`; }).join('') || '<div class="sg"><time></time><div><p>还没有记录</p></div></div>'}</div>`;
+  if (keepSc) { const st = el.querySelector('.steps'); if (st) st.scrollTop = keepSc; }
+  el.querySelectorAll('.sg-t').forEach(n => n.onclick = () => { openSteps.has(n.dataset.k) ? openSteps.delete(n.dataset.k) : openSteps.add(n.dataset.k); const sc = el.querySelector('.steps').scrollTop; detail(); el.querySelector('.steps').scrollTop = sc; });
+  document.getElementById('back')?.addEventListener('click', () => { kid = null; flow(); detail(); });
+  document.getElementById('ex')?.addEventListener('click', () => { askOpen = !askOpen; detail(); });
+  el.querySelector('.ghost')?.addEventListener('click', () => { if (EMBED) parent.postMessage({ type: 'volvox-open-task', id: t.id, project: t.project || '' }, location.origin); });
+  el.querySelectorAll('.orow').forEach(b => b.onclick = () => { if (EMBED) parent.postMessage({ type: 'volvox-open-file', path: b.dataset.path }, location.origin); });
+  el.querySelector('.o-more')?.addEventListener('click', () => { if (EMBED) parent.postMessage({ type: 'volvox-open-task', id: t.id, project: t.project || '' }, location.origin); });
+}
+const gl = document.getElementById('gl');
+const core = createCore(gl, { dist:640, bg:'#040A16' });
+
+const fui = createFUI(document.getElementById('fxb'), document.getElementById('fx'));
+const fx = document.getElementById('fx'), g2 = fx.getContext('2d');
+// 主题壁纸下线条加「描边」：先用反差色（深色主题暗、浅色主题白）画一条宽一点的底线，再画彩色线——像地图上的路，壁纸再花也看得清，不用加框
+function cased(g, extra = 3) {
+  const R = document.documentElement; if (!R.classList.contains('skin')) { g.stroke(); return; }
+  const light = R.classList.contains('light'), s = g.strokeStyle, w = g.lineWidth, a = g.globalAlpha, sb = g.shadowBlur;
+  g.strokeStyle = light ? 'rgba(255,255,255,.9)' : 'rgba(0,0,0,.6)'; g.lineWidth = w + extra; g.globalAlpha = Math.min(1, a + .25); g.shadowBlur = 0; g.stroke();
+  // 浅色：彩色线本身也得深——四家的亮色是给黑底配的，压暗三成、不透明度拉满，浅纸面上才看得见（白描边只在线压过大脑、插画时管用）
+  g.strokeStyle = light ? deep(s) : s; g.lineWidth = w; g.globalAlpha = light ? Math.max(a, .9) : a; g.shadowBlur = sb; g.stroke(); g.strokeStyle = s; g.globalAlpha = a;
+}
+const deep = c => { const m = /^#([0-9a-f]{6})$/i.exec(c); if (!m) return c; const n = parseInt(m[1], 16); return '#' + [16, 8, 0].map(k => Math.round(((n >> k) & 255) * .68).toString(16).padStart(2, '0')).join(''); };
+const SKW = () => document.documentElement.classList.contains('skin') ? 1.5 : 1;   // 主题下线条加粗一点
+function frame(t) {
+  const fl = document.getElementById('flow').getBoundingClientRect(), r = { left:fl.left, right:fl.right, top:EMBED ? 4 : 60, bottom:fl.top - 8 };
+  // 主题壁纸下大脑往左让一点（壁纸人物都在右边），不和人物的脸、头发叠在一起
+  const skinShift = document.documentElement.classList.contains('skin') ? (r.right - r.left) * .045 : 0;
+  const cx = (r.left + r.right) / 2 - skinShift, cy = r.top + (r.bottom - r.top) * .52, R = Math.min(r.right - r.left, r.bottom - r.top) * .33;
+  if (!(R > 8) || fl.width < 10) return;   // 页面被藏起来（切到别的页）时量出来是 0，不画
+  if (!core._c || Math.abs(core._c[0] - cx) > 1 || Math.abs(core._c[1] - cy) > 1) core.place([cx, cy]);
+  fui.draw(t, cx, cy, R);
+  if (frame._h !== `${cx|0},${cy|0},${R|0}`) { frame._h = `${cx|0},${cy|0},${R|0}`; const hr = Math.min(R * 1.62, cy - 10, fl.top - cy - 8);
+    gl.style.setProperty('--holo-x', cx + 'px'); gl.style.setProperty('--holo-y', cy + 'px'); gl.style.setProperty('--holo-r', hr + 'px');
+    const ho = document.getElementById('holo'); Object.assign(ho.style, { left: (cx - hr) + 'px', top: (cy - hr) + 'px', width: hr * 2 + 'px', height: hr * 2 + 'px' });
+    document.documentElement.style.setProperty('--holo-top', (cy - hr) + 'px');
+    try { parent.postMessage({ type:'volvox-holo', x:cx, y:cy, r:hr }, location.origin); } catch (e) {} }   // 外层在这个位置把壁纸磨砂
+  const opsB = document.getElementById('ops').getBoundingClientRect(), busY = opsB.bottom + 7, busX = r.left - 8;
+  g2.save(); g2.lineWidth = 1.2 * SKW();
+  document.querySelectorAll('.opw').forEach((el, l) => { const b = el.getBoundingClientRect(), [sx, sy] = core.toScreen(core.anchor(l));
+    const col = ag(el.dataset.a)[2], on = el.classList.contains('on'), ox = b.left + b.width / 2, x0 = busX - (2 - l) * 4;
+    const sk = document.documentElement.classList.contains('skin');
+    g2.strokeStyle = col; g2.globalAlpha = on ? .85 : (sk ? .7 : .22); g2.setLineDash(on ? [] : sk ? [6, 5] : [3, 6]);
+    g2.beginPath(); g2.moveTo(ox, b.bottom); g2.lineTo(ox, busY + l * 2); g2.lineTo(x0, busY + l * 2); g2.bezierCurveTo(busX + 60, busY, sx - 90, sy, sx, sy); cased(g2);
+    // 在跑：线上再走一串流动的亮虚线，看得出「在往脑子里送」
+    if (on && sk) { g2.setLineDash([10, 14]); g2.lineDashOffset = -t * 46; g2.strokeStyle = document.documentElement.classList.contains('light') ? col : '#fff'; g2.globalAlpha = .9; g2.lineWidth = 1.2 * SKW() + .6; g2.stroke(); g2.lineWidth = 1.2 * SKW(); g2.lineDashOffset = 0; }
+    g2.setLineDash([]);
+    if (on) { const k = (t * .3 + l * .3) % 1, u = 1 - k, x = u ** 3 * x0 + 3 * u * u * k * (busX + 60) + 3 * u * k * k * (sx - 90) + k ** 3 * sx, y = u ** 3 * busY + 3 * u * u * k * busY + 3 * u * k * k * sy + k ** 3 * sy;
+      g2.globalAlpha = 1; g2.shadowColor = col; g2.shadowBlur = 12; g2.fillStyle = '#fff'; g2.beginPath(); g2.arc(x, y, 2.4, 0, 7); g2.fill(); g2.shadowBlur = 0; }
+    g2.globalAlpha = on ? .95 : .35; g2.strokeStyle = col; const rr = 6 + Math.sin(t * 3 + l) * 1.2;
+    g2.beginPath(); g2.arc(sx, sy, rr, 0, 7); g2.stroke(); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + t * .4; g2.beginPath(); g2.moveTo(sx + Math.cos(a) * (rr + 3), sy + Math.sin(a) * (rr + 3)); g2.lineTo(sx + Math.cos(a) * (rr + 8), sy + Math.sin(a) * (rr + 8)); g2.stroke(); }
+  });
+  g2.restore();
+  // 子任务的虚线：每条泳道（总调度 / 子代理 / Codex / Gemini）从那一家的脑区拉一条虚线，顺着面板左边的缝下来接到泳道标记；
+  // 泳道里再拉一条虚线穿过这条道上的子任务卡（画在卡片后面）；点开的那张子任务卡单独一条实线连到脑区
+  { const lanes = [...document.querySelectorAll('#flow .lane')], fr = document.getElementById('flow').getBoundingClientRect();
+    const gb = document.getElementById('fxb').getContext('2d');
+    lanes.forEach((ln, i) => {
+      const nds = [...ln.querySelectorAll('.nd')]; if (!nds.length) return;
+      const a = (nds[0].dataset.k || '').split(':')[0], l = ag(a)[3]; if (l == null) return;
+      const col = ag(a)[2], run = nds.some(n => n.classList.contains('run')), [sx, sy] = core.toScreen(core.anchor(l));
+      const dot = ln.querySelector('.who i')?.getBoundingClientRect(); if (!dot) return;
+      const dx = dot.left + dot.width / 2, dy = dot.top + dot.height / 2, gx = fr.left - 5 - i * 3, top = fr.top - 14;
+      // 主线：脑区 → 面板上方 → 左边缝 → 泳道标记
+      g2.save(); g2.strokeStyle = col; g2.lineWidth = 1.2 * SKW(); g2.globalAlpha = run ? .9 : .6; g2.setLineDash(run ? [6, 5] : [3, 5]); g2.lineDashOffset = run ? -t * 20 : 0;
+      g2.beginPath(); g2.moveTo(sx, sy); g2.bezierCurveTo(sx, sy + 80, gx, top - 70, gx, top); g2.lineTo(gx, dy); g2.lineTo(dx - 6, dy); cased(g2, 2.5);
+      g2.setLineDash([]); g2.globalAlpha = 1; g2.fillStyle = col; g2.beginPath(); g2.arc(gx, dy, 2, 0, 7); g2.fill(); g2.restore();
+      // 泳道里的虚线：穿过这条道上看得见的子任务卡（画在后面那层，卡片之间的缝里能看到）
+      const tb = ln.querySelector('.track').getBoundingClientRect(), my = tb.top + tb.height / 2;
+      const vis = nds.map(n => n.getBoundingClientRect()).filter(r => r.right > tb.left && r.left < tb.right);
+      if (vis.length) { gb.save(); { const lt = document.documentElement.classList.contains('skin') && document.documentElement.classList.contains('light'); gb.strokeStyle = lt ? deep(col) : col; gb.lineWidth = 1.2 * SKW(); gb.globalAlpha = run ? .9 : lt ? .75 : .45; } gb.setLineDash([4, 4]); gb.lineDashOffset = run ? -t * 16 : 0;
+        gb.beginPath(); gb.moveTo(Math.max(tb.left, dx + 4), my); gb.lineTo(Math.min(tb.right, vis[vis.length - 1].right + 10), my); gb.stroke(); gb.restore(); }
+    });
+    const on = document.querySelector('#flow .nd.sel');
+    if (on) { const a = (on.dataset.k || '').split(':')[0], l = ag(a)[3];
+      if (l != null) { const b = on.getBoundingClientRect(), cx = b.left + b.width / 2, [sx, sy] = core.toScreen(core.anchor(l));
+        // 面板里那段画在卡片后面（不压上面几条道的字），出了面板再画在前面接到脑区
+        gb.save(); gb.strokeStyle = ag(a)[2]; gb.globalAlpha = .9; gb.lineWidth = 1.4; gb.beginPath(); gb.moveTo(cx, b.top); gb.lineTo(cx, fr.top); gb.stroke(); gb.restore();
+        g2.save(); g2.strokeStyle = ag(a)[2]; g2.globalAlpha = .95; g2.lineWidth = 1.4; g2.shadowColor = ag(a)[2]; g2.shadowBlur = 8;
+        g2.lineWidth = 1.4 * SKW(); g2.beginPath(); g2.moveTo(cx, fr.top); g2.bezierCurveTo(cx, fr.top - 70, sx, sy + 90, sx, sy); cased(g2);
+        g2.shadowBlur = 0; g2.fillStyle = ag(a)[2]; g2.beginPath(); g2.arc(cx, fr.top, 3, 0, 7); g2.fill(); g2.restore(); } } }
+  const st = T.find(x => x.id === sel); let lb = document.getElementById('lbl');
+  if (st) { const l = ag(st.agent)[3]; if (!lb) { lb = document.createElement('div'); lb.id = 'lbl'; lb.className = 'lbl'; document.body.appendChild(lb); }
+    // 这张标签以前每帧都重写 innerHTML 再量宽高（每帧强制回流一次）：现在内容变了才重写；宽高在重写后、或隔 1 秒量一次（字体晚到时也能对上）；位置变了才写
+    const ac = ag(st.agent)[1]; if (lb._a !== ac) { lb._a = ac; lb.style.setProperty('--a', ac); }
+    const bb = brainOf(st.project); const nm = (bb?.entries || []).filter(e => !e.done).length, ns = (bb?.skills || []).length;
+    const html = `<b>${esc(short(st.title, 14))}</b><span>${ag(st.agent)[0]} · ${isRun(st) ? '在跑' : '已完成 · 回看'} · ${st.children_n || 0} 子任务</span>${nm || ns ? `<span style="display:block;color:#C9B2FF">项目记忆 ${nm} · Skill ${ns}</span>` : ''}`;
+    if (lb._html !== html) { lb._html = html; lb.innerHTML = html; lb._mt = -1e9; }
+    if (t - lb._mt > 1 || t < lb._mt) { lb._mt = t; lb._w = lb.offsetWidth; lb._h = lb.offsetHeight; }
+    const w = lb._w, ex = r.right - 14 - w, ey = r.top + 34, pos = ex + ',' + ey;
+    if (lb._pos !== pos) { lb._pos = pos; lb.style.left = ex + 'px'; lb.style.top = ey + 'px'; }
+    if (l != null) { const [sx, sy] = core.toScreen(core.anchor(l)); g2.strokeStyle = ag(st.agent)[2]; g2.globalAlpha = .9; g2.lineWidth = 1.1 * SKW(); g2.beginPath(); g2.moveTo(sx, sy); g2.lineTo(sx + 40, ey + lb._h / 2); g2.lineTo(ex - 4, ey + lb._h / 2); cased(g2, 2.5); g2.globalAlpha = 1; } }
+}
+core.frame = t => frame(t);
+window.core = core; window.selectTask = id => select(id);
+// 演示：?demo=all 假装三家都在跑（只改大脑和角色卡的亮灭，任务数据不变）
+if (new URLSearchParams(location.search).get('demo') === 'all') { core.setActivity([.9, .9, .9, .9]); setTimeout(() => document.querySelectorAll('.opw').forEach(el => { el.classList.add('on'); el.querySelector('.ost').textContent = '在跑'; }), 50); }
+const act = () => core.setActivity([0, 1, 2, 3].map(l => Math.min(1, T.filter(t => isRun(t) && ag(t.agent)[3] === l).length * .7)));
+await pull(); act(); document.getElementById('msq').addEventListener('input', () => list());
+top(); ops(); list();
+const firstTask = () => T.filter(real).sort((a, b) => (isRun(b) - isRun(a)) || b.t1 - a.t1)[0];
+const first = firstTask(); if (first) select(first.id); else { flow(); detail(); }   // 没有任务：两块面板写上说明，不留空黑框
+let emptyKey = '';
+setInterval(async () => {
+  if (window.__paused || document.hidden) return;
+  await pull(); act(); top(); ops(); list();
+  const t = T.find(x => x.id === sel); if (t && isRun(t)) loadDetail(sel, true); else if (t) { flow(); }
+  else { const f = sel ? null : firstTask(); if (f) select(f.id); else if (emptyKey !== (emptyKey = sel + '|' + noTask())) { flow(); detail(); } }   // 第一个任务出现了就自动选中；说明文字只在状态变了才重画
+}, 8000);
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin) return;
+  if (e.data?.type === 'volvox-pause') window.__paused = !!e.data.v;
+  if (e.data?.type === 'volvox-look') look(e.data);
+});
+// 监听装好了再向外面要一次配色（外面在 iframe load 时发的那次可能早于这里）
+try { parent.bigscreenLook?.(); } catch (e) {}
+// 配色跟着外面的工作台：浅色 / 深色 / 主题
+function look(d) {
+  const R = document.documentElement;
+  R.classList.toggle('light', !!d.light); R.classList.toggle('skin', !!d.skin);
+  const v = d.vars || {};
+  if (d.skin) { for (const [k, css] of [['pan', '--pan'], ['pan', '--pan2'], ['pan', '--deep'], ['line', '--line'], ['line2', '--line2'], ['ink', '--ink'], ['ink2', '--ink2'], ['ink3', '--ink3'], ['cy', '--cy'], ['oncy', '--on-cy']]) if (v[k]) R.style.setProperty(css, v[k]); }
+  else for (const css of ['--pan', '--pan2', '--deep', '--line', '--line2', '--ink', '--ink2', '--ink3', '--cy', '--on-cy']) R.style.removeProperty(css);
+  // 全息环的颜色：取当前强调色的 RGB
+  const probe = document.createElement('i'); probe.style.color = getComputedStyle(R).getPropertyValue('--cy').trim() || '#6FE7FF'; document.body.appendChild(probe);
+  const m = getComputedStyle(probe).color.match(/(\d+)\D+(\d+)\D+(\d+)/); probe.remove();
+  if (m) fui.setColor(`${m[1]},${m[2]},${m[3]}`);
+  core.setBg?.(d.light ? '#071226' : '#040A16');
+  core.setTransparent?.(!!d.skin);   // 主题：大脑浮在壁纸上
+  const cyHex = m ? '#' + [m[1], m[2], m[3]].map(x => (+x).toString(16).padStart(2, '0')).join('') : null;
+  core.setTint?.(d.skin && !d.light ? cyHex : null);   // 深色主题：大脑跟壁纸强调色
+  // 浅色主题：墨线大脑，墨色 = 界面深色字往强调色靠一点
+  const ink = getComputedStyle(R).getPropertyValue('--ink').trim() || '#1c2433';
+  core.setInk?.(!!(d.skin && d.light), cyHex ? '#' + [1, 3, 5].map(i => Math.round(parseInt((ink.length === 7 ? ink : '#1c2433').slice(i, i + 2), 16) * .5 + parseInt(cyHex.slice(i, i + 2), 16) * .5).toString(16).padStart(2, '0')).join('') : ink);
+  fui.setFlat?.(!!(d.skin && d.light));
+  frame._h = '';   // 让镜片位置再报一次
+}
+</script>
+</body></html>

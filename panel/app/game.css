@@ -1,0 +1,381 @@
+/* Volvox · HUD 视觉（全站统一；设计评审/调度大屏/全站游戏风/v2 定稿）
+ * 斜切面板 + 「// 中文」标题 + 机械数字 + 角色立绘头像。深色 / 浅色各一套色板（下面的 token），
+ * 用了壁纸主题时，面板变磨砂玻璃、强调色跟着主题走（文件最后的 :root.skin 一节）。
+ * 规则里不写死颜色，全部用 token，这样三种情况（深色 / 浅色 / 主题）都对。
+ */
+@font-face { font-family: 'Chakra Petch'; font-weight: 500; font-display: swap; src: url(/assets/game-chakra-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+@font-face { font-family: 'Chakra Petch'; font-weight: 600; font-display: swap; src: url(/assets/game-chakra-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+@font-face { font-family: 'Chakra Petch'; font-weight: 700; font-display: swap; src: url(/assets/game-chakra-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; }
+@font-face { font-family: 'Rajdhani'; font-weight: 500; font-display: swap; src: url(/assets/game-rajdhani-500.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Rajdhani'; font-weight: 600; font-display: swap; src: url(/assets/game-rajdhani-600.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+@font-face { font-family: 'Rajdhani'; font-weight: 700; font-display: swap; src: url(/assets/game-rajdhani-700.woff2) format('woff2'); unicode-range: U+0000-00FF, U+2000-206F; }
+
+/* 外观切换（三种外观都显示） */
+.ap-seg { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border-radius: 9px; border: 1px solid var(--border-subtle); background: var(--bg-shell); margin-right: 8px; }
+.ap-seg span { padding: 3px 8px; border-radius: 6px; font: 700 11px var(--sans); color: var(--ink-3); cursor: pointer; white-space: nowrap; }
+.ap-seg span:hover { color: var(--ink-2); }
+.ap-seg span.on { background: var(--bg-elevated); color: var(--ink); box-shadow: var(--specular); }
+
+/* ---------- 色板与字体 ---------- */
+/* 深色（默认） */
+:root {
+  --bg-chassis: #030812; --bg-shell: #040A16; --bg-chrome: #071022; --bg-pane: rgba(6,14,30,.88);
+  --bg-elevated: #0E1C36; --bg-hover: #132544;
+  --border-subtle: color-mix(in srgb, var(--cy) 9%, transparent); --border: color-mix(in srgb, var(--cy) 16%, transparent); --border-strong: color-mix(in srgb, var(--cy) 38%, transparent);
+  --specular: inset 0 1px 0 color-mix(in srgb, var(--cy) 6%, transparent);
+  --ink: #EEF5FF; --ink-2: #BAC7D9; --ink-3: #8396B0; --ink-4: #66789A;
+  --claude: #FF8A4C; --codex: #4FA3FF; --gemini: #B07CFF; --grok: #E2B55E;
+  --run: #3DF2A8; --run-soft: rgba(61,242,168,.14); --wait: #FFC145; --wait-soft: rgba(255,193,69,.16); --fail: #FF5A6E; --fail-soft: rgba(255,90,110,.15); --done: #4A5B78;
+  --cy: #6FE7FF; --on-cy: #03101E; --gm-line: color-mix(in srgb, var(--cy) 16%, transparent); --gm-line2: color-mix(in srgb, var(--cy) 38%, transparent);
+  --hud-titlebar: linear-gradient(180deg, rgba(10,22,44,.96), rgba(6,14,30,.94)); --hud-side: rgba(5,11,24,.82);
+  --hud-chip: rgba(255,255,255,.04); --hud-input: rgba(3,8,18,.7); --hud-scrim: rgba(2,6,14,.6); --hud-subov: rgba(4,10,22,.55);
+  --hud-body: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(40,90,170,.18), transparent 70%), radial-gradient(ellipse 50% 40% at 85% 100%, rgba(176,124,255,.08), transparent 70%), #040A16;
+  --hud-grid: color-mix(in srgb, var(--cy) 2.6%, transparent);
+  --term-bg: #060C18;
+  --disp: "Chakra Petch", -apple-system, "PingFang SC", sans-serif;
+  --num: "Rajdhani", "Chakra Petch", -apple-system, sans-serif;
+  --c: 12px;
+  color-scheme: dark;
+}
+/* 浅色：白瓷面板 + 深青强调，斜切线和网格换成淡蓝灰 */
+:root[data-theme="light"] {
+  --bg-chassis: #E6ECF4; --bg-shell: #EEF2F8; --bg-chrome: rgba(250,252,255,.94); --bg-pane: rgba(255,255,255,.92);
+  --bg-elevated: #F2F6FB; --bg-hover: #E4ECF6;
+  --border-subtle: rgba(16,72,120,.09); --border: rgba(16,72,120,.15); --border-strong: rgba(16,72,120,.32);
+  --specular: inset 0 1px 0 rgba(255,255,255,.9);
+  --ink: #0C1A2E; --ink-2: #33455E; --ink-3: #5B6B82; --ink-4: #7B889B;
+  --claude: #E5672D; --codex: #2C7BE0; --gemini: #8656F0; --grok: #A8771F;
+  --run: #0E9F6E; --run-soft: rgba(14,159,110,.12); --wait: #C98500; --wait-soft: rgba(217,145,0,.14); --fail: #E5484D; --fail-soft: rgba(229,72,77,.12); --done: #94A3B8;
+  --cy: #0B8DBE; --on-cy: #FFFFFF; --gm-line: rgba(11,141,190,.2); --gm-line2: rgba(11,141,190,.48);
+  --hud-titlebar: linear-gradient(180deg, rgba(255,255,255,.96), rgba(244,248,253,.94)); --hud-side: rgba(244,247,252,.9);
+  --hud-chip: rgba(16,72,120,.05); --hud-input: rgba(255,255,255,.9); --hud-scrim: rgba(15,23,42,.28); --hud-subov: rgba(4,10,22,.55);
+  --hud-body: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(11,141,190,.10), transparent 70%), radial-gradient(ellipse 50% 40% at 85% 100%, rgba(134,86,240,.07), transparent 70%), #EEF2F8;
+  --hud-grid: rgba(11,100,160,.06);
+  --term-bg: #0A1426;
+  color-scheme: light;
+}
+/* 壁纸主题：面板变磨砂玻璃（skin.js 写的 --sk-* 变量），强调色、斜切线跟着主题的强调色走，每个主题看起来都不一样 */
+:root.skin {
+  --bg-chassis: transparent;
+  --bg-shell: color-mix(in srgb, var(--sk-glass-soft) var(--sk-k), transparent);
+  --bg-chrome: color-mix(in srgb, var(--sk-glass-soft) var(--sk-k), transparent);
+  --bg-pane: color-mix(in srgb, var(--sk-glass) var(--sk-k), transparent);
+  --bg-elevated: var(--sk-hover); --bg-hover: var(--sk-selection);
+  --border-subtle: var(--sk-border-soft); --border: var(--sk-border); --border-strong: var(--sk-border-strong);
+  --cy: var(--sk-accent); --gm-line: color-mix(in srgb, var(--sk-accent) 26%, var(--sk-border)); --gm-line2: color-mix(in srgb, var(--sk-accent) 60%, transparent);
+  --hud-titlebar: color-mix(in srgb, var(--sk-glass-soft) var(--sk-k), transparent); --hud-side: color-mix(in srgb, var(--sk-glass) var(--sk-k), transparent);
+  --hud-grid: transparent; --term-bg: var(--sk-glass-strong);
+}
+:root.skin[data-theme="light"] { --on-cy: #FFFFFF; }
+:root.skin[data-theme="dark"] { --on-cy: #0A0A0F; }
+:root body { background: var(--hud-body); }
+:root #app::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(color-mix(in srgb, var(--cy) 2.6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--cy) 2.6%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px; -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 90%); }
+:root #app > * { position: relative; z-index: 1; }
+:root #app > #titlebar { z-index: 5; }
+:root ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--cy) 18%, transparent); border-radius: 0; border: 3px solid transparent; background-clip: padding-box; }
+
+/* ---------- 斜切面板：右上、左下切角；切口用渐变补一道细线 ---------- */
+:root :is(.home-card, .qcard, .qs, .pj-card, .ov-hub, .ov-team, .ov-start, .pane, .mp, .dp, .hc, .tcard, .ib-row, .qz-pop, .more-pop, .br-pop, .skin-pop, .q-box, .np-box, .new-task, .proj-pill, .ovs-nav, .adv, .sw-port, .dcp-card, .dcp-chip, .dcp-nb) {
+  border-radius: 0 !important;
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+  border-color: var(--gm-line) !important;
+  background-color: var(--bg-pane);
+  background-image:
+    linear-gradient(225deg, transparent calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 + .6px), transparent calc(var(--c) * .7071 + .6px)),
+    linear-gradient(45deg, transparent calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 + .6px), transparent calc(var(--c) * .7071 + .6px));
+  background-size: calc(var(--c) + 1px) calc(var(--c) + 1px);
+  background-position: top right, bottom left;
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+:root :is(.pj-card, .ib-row, .tcard, .new-task, .proj-pill, .ovs-nav, .dcp-card) { --c: 10px; }
+:root :is(.dcp-chip, .dcp-nb) { --c: 6px; background-color: var(--hud-chip); }
+:root .dcp-chip.on { border-color: var(--cy) !important; background-color: color-mix(in srgb, var(--cy) 10%, transparent); }
+:root :is(.dcp-card, .dcp-nb):hover { border-color: var(--gm-line2) !important; background-color: var(--bg-hover); }
+:root .pj-card:hover { border-color: var(--gm-line2) !important; background-color: var(--bg-hover); }
+:root .pj-card.here, :root .pj-card.on { border-color: var(--cy) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--cy) 25%, transparent); }
+
+/* 主操作面板：顶部一道强调线 */
+:root :is(.ov-hub, .dp, .hc) { box-shadow: inset 0 2px 0 var(--claude); }
+:root .home-card.brain { box-shadow: inset 0 2px 0 var(--gemini); }
+
+/* ---------- 顶栏 ---------- */
+:root #titlebar { background: var(--hud-titlebar); border-bottom: 1px solid var(--gm-line); box-shadow: 0 1px 0 color-mix(in srgb, var(--cy) 5%, transparent), 0 8px 24px rgba(0,0,0,.35); }
+:root .tb-brand b { font: 700 15px var(--disp); letter-spacing: .16em; text-transform: uppercase; }
+:root .tb-modes { background: transparent; border: 0; padding: 0; gap: 2px; }
+:root .tb-modes button { border-radius: 0; padding: 5px 14px; background: color-mix(in srgb, var(--cy) 4%, transparent); color: var(--ink-3);
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%); }
+:root .tb-modes button.on { background: color-mix(in srgb, var(--cy) 16%, transparent); color: var(--ink); box-shadow: inset 0 -2px 0 var(--cy); }
+:root .tb-modes button kbd { font-family: var(--num); }
+:root :is(.lang-btn, .ap-seg) { border-radius: 0; background: var(--hud-chip); border-color: var(--gm-line); padding: 2px; }
+:root :is(.lang-btn, .ap-seg) span { border-radius: 0; }
+:root :is(.lang-btn, .ap-seg) span.on { background: color-mix(in srgb, var(--cy) 18%, transparent); box-shadow: none; }
+:root .tb-search { border-radius: 0; border-color: var(--gm-line); background: var(--hud-chip); }
+:root .q { border-radius: 0; background: var(--hud-chip); border-color: var(--gm-line); }
+:root .q b { font: 700 14px var(--num); }
+:root kbd { font-family: var(--num); border-radius: 0; border-color: var(--gm-line); }
+
+/* ---------- 标题：「// 中文」 ---------- */
+:root :is(.hcard-h > b, .qcard-h > b, .pj-head > b, .tk-title, .or-head b, .strip-title, .side-head > b, .qv2 .qcard-h b) { font-family: var(--sans); font-weight: 700; color: var(--ink); letter-spacing: 0; }
+:root :is(.hcard-h > b, .qcard-h > b, .pj-head > b, .or-head b)::before { content: '// '; color: var(--cy); font-family: var(--disp); font-weight: 700; }
+:root :is(.hcard-h, .qcard-h) em { color: var(--ink-3); }
+:root .sec { color: var(--ink-3); letter-spacing: .08em; }
+
+/* ---------- 按钮 ---------- */
+:root .btn, :root button.btn { border-radius: 0 !important; background: color-mix(in srgb, var(--cy) 5%, transparent); color: var(--ink); border: 0; box-shadow: inset 0 0 0 1px var(--gm-line2);
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px)); }
+:root .btn:hover { background: color-mix(in srgb, var(--cy) 14%, transparent); }
+/* 每页只有一个实心橙色主按钮：发给总调度 / 开新任务 / 发送 */
+:root :is(.dp-go, .hc-go, .ov-go, .cp-go, .np-go, .btn.primary, .btn.hot) { border-radius: 0 !important; border: 0 !important; color: #fff !important;
+  background: linear-gradient(90deg, #F47A3C, #E4512A) !important; box-shadow: 0 0 20px rgba(255,120,70,.35) !important;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 9px 100%, 0 calc(100% - 9px)); }
+:root :is(.seg, .qv2 .seg) { border-radius: 0; border-color: var(--gm-line); background: var(--hud-chip); }
+:root :is(.seg button, .chip, .pj-filter button, .ov-filter button) { border-radius: 0 !important; }
+:root :is(.seg button.on, .chip.on, .pj-filter button.on, .ov-filter button.on) { background: color-mix(in srgb, var(--cy) 16%, transparent) !important; color: var(--ink) !important; box-shadow: inset 0 -2px 0 var(--cy) !important; }
+
+/* ---------- 输入框 ---------- */
+:root :is(textarea, input[type="text"], input:not([type]), select, .hc-input, .ov-input, .cp-input, .np-input) { border-radius: 0 !important; }
+:root :is(.hc-input, .ov-input, .cp-input, .np-input) { background: var(--hud-input) !important; border-color: var(--gm-line) !important; }
+:root select { background-color: var(--hud-chip); border-color: var(--gm-line2); }
+
+/* ---------- 角色：大位置用立绘头像，小位置保留徽章 ---------- */
+:root :is(.logo.lg, .logo.xl, .ov-mate .logo, .tcard .logo, .logo.face) { border-radius: 0; padding: 0 !important; object-fit: cover; object-position: center;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 0 100%); background: var(--hud-chip); }
+:root :is(.logo.lg, .logo.xl, .ov-mate .logo, .tcard .logo, .logo.face)[src$="claude.png"] { content: url(/assets/char-claude-face.png); box-shadow: inset 0 0 0 1px var(--claude); }
+:root :is(.logo.lg, .logo.xl, .ov-mate .logo, .tcard .logo, .logo.face)[src$="codex.png"] { content: url(/assets/char-codex-face.png); box-shadow: inset 0 0 0 1px var(--codex); }
+/* 浅色下 app.css 给 Codex 白色徽章垫了深蓝底（徽章是白的）；换成立绘头像后不要那块深底，跟其他三家一样用 --hud-chip */
+:root[data-theme="light"] :is(.logo.lg, .logo.xl, .ov-mate .logo, .tcard .logo, .logo.face)[src$="codex.png"] { background: var(--hud-chip); }
+:root :is(.logo.lg, .logo.xl, .ov-mate .logo, .tcard .logo, .logo.face)[src$="gemini.svg"] { content: url(/assets/char-gemini-face.png); box-shadow: inset 0 0 0 1px var(--gemini); }
+:root :is(.logo.lg, .logo.xl, .ov-mate .logo, .tcard .logo, .logo.face)[src$="agent-grok.png"] { content: url(/assets/char-grok-face.png); box-shadow: inset 0 0 0 1px var(--grok); }
+:root .logo { border-radius: 3px; }
+
+/* ---------- 数字：机械字体 ---------- */
+:root :is(.qk-trio b, .qw-n, .qm-row b, .qp-row b, .qt-when, .qt-when b, .pj-stat b, .tp-stat b, .qc-y, .qc-x, .qc-peak) { font-family: var(--num) !important; letter-spacing: .01em; }
+:root .qk-trio b { font-size: 34px; }
+
+/* ---------- 状态 ---------- */
+:root .dot { border-radius: 0; transform: rotate(45deg); }
+:root :is(.tag, .pj-tag, .pj-here, .qs-tag, .ty-tag) { border-radius: 0 !important; }
+
+/* ---------- 侧栏 ---------- */
+:root #side { background: var(--hud-side); border-right: 1px solid var(--gm-line); }
+:root :is(.sitem, .tk-item) { border-radius: 0 !important; }
+:root :is(.sitem.on, .tk-item.on, .tk-item.sel) { background: linear-gradient(90deg, color-mix(in srgb, var(--cy) 12%, transparent), transparent) !important; box-shadow: inset 2px 0 0 var(--cy), inset 0 0 0 1px color-mix(in srgb, var(--cy) 22%, transparent) !important; }
+:root .new-task { background-color: color-mix(in srgb, var(--cy) 5%, transparent) !important; color: var(--ink) !important; border-color: var(--gm-line2) !important; }
+
+/* ---------- 终端：深蓝底 ---------- */
+:root .pane:has(.xterm-host), :root .xterm-host, :root .xterm .xterm-viewport { background: var(--term-bg) !important; }
+:root .pane-head { background: var(--bg-chrome); border-bottom-color: var(--gm-line); }
+
+/* ---------- 额度页点阵 ---------- */
+:root .qd i { border-radius: 1px; }
+:root .qs.worst { border-color: color-mix(in srgb, var(--claude) 55%, transparent) !important; box-shadow: inset 0 2px 0 var(--claude); }
+:root .qv2-pill { border-radius: 0; }
+
+/* 弹层 */
+:root #overlay.on { background: var(--hud-scrim); }
+:root .toast { border-radius: 0; border-color: var(--gm-line2); background: var(--bg-elevated); }
+
+/* 全部任务：调度大屏 iframe 铺满 */
+#mode-tasks .bs-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+/* 大屏大脑后面的磨砂镜片（只在主题壁纸下出现）：深色是羽化的暗角柔焦（没有硬边），浅色是一颗清楚的白色磨砂玻璃球 */
+#mode-tasks .bs-lens { display: none; position: absolute; z-index: 0; border-radius: 50%; pointer-events: none;
+  -webkit-backdrop-filter: blur(12px) saturate(.8) brightness(.42); backdrop-filter: blur(12px) saturate(.8) brightness(.42);
+  -webkit-mask-image: radial-gradient(circle, #000 52%, transparent 72%); mask-image: radial-gradient(circle, #000 52%, transparent 72%); transform: scale(1.35); }
+html.skin[data-skin-mode="dark"] #mode-tasks .bs-lens { display: block; }   /* 只在深色主题：羽化暗角，看不出边；浅色不要任何框 */
+#mode-tasks .bs-frame { z-index: 1; }
+
+/* 任务页右侧栏 */
+:root .trl-sec { --c: 12px; border-radius: 0; border-color: var(--gm-line);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+  background-color: var(--bg-pane);
+  background-image: linear-gradient(225deg, transparent calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 + .6px), transparent calc(var(--c) * .7071 + .6px)),
+    linear-gradient(45deg, transparent calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 + .6px), transparent calc(var(--c) * .7071 + .6px));
+  background-size: calc(var(--c) + 1px) calc(var(--c) + 1px); background-position: top right, bottom left; background-repeat: no-repeat; }
+:root .trl-b { box-shadow: inset 0 2px 0 var(--gemini); }
+:root .trl-h > b::before { content: '// '; color: var(--cy); font-family: var(--disp); }
+:root .trl-sum span { border-radius: 0; }
+:root .trl-sum b { font-family: var(--num); font-size: 17px; }
+:root .trl-flt button { border-radius: 0; border-color: var(--gm-line); }
+:root .trl-flt button.on { background: color-mix(in srgb, var(--cy) 16%, transparent); border-color: var(--cy); box-shadow: inset 0 -2px 0 var(--cy); }
+:root .trl-card { border-radius: 0; border-color: var(--gm-line); }
+:root .trl-card.on { border-color: var(--cy); box-shadow: 0 0 0 1px var(--cy), 0 0 12px color-mix(in srgb, var(--cy) 25%, transparent); }
+:root .trl-ver { background: color-mix(in srgb, var(--cy) 85%, transparent); color: var(--on-cy); border-radius: 0; }
+:root .trl-ext { border-radius: 0; }
+:root .trl-tab { border-radius: 0; border-color: var(--gm-line); }
+:root .cdot { box-shadow: 0 0 6px var(--a, var(--claude)); }
+:root .trl-kid .cdot { border-radius: 50%; }
+
+/* 总览：三位伙伴 + 右栏 */
+:root :is(.ov-squad, .ovf-sec) { --c: 12px; border-radius: 0; border-color: var(--gm-line);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+  background-color: var(--bg-pane);
+  background-image: linear-gradient(225deg, transparent calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 + .6px), transparent calc(var(--c) * .7071 + .6px)),
+    linear-gradient(45deg, transparent calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 - .6px), var(--gm-line2) calc(var(--c) * .7071 + .6px), transparent calc(var(--c) * .7071 + .6px));
+  background-size: calc(var(--c) + 1px) calc(var(--c) + 1px); background-position: top right, bottom left; background-repeat: no-repeat; }
+:root :is(.ovq-h b, .ovf-h b)::before { content: '// '; color: var(--cy); font-family: var(--disp); }
+:root .ovq-a, :root .ovf-row, :root .ovf-need-it, :root .ovf-ok { border-radius: 0; }
+:root .ovq-st { border-radius: 0; }
+:root .ovq-bar, :root .ovq-bar i { border-radius: 0; }
+:root .ovq-bar i { box-shadow: 0 0 8px var(--a); }
+:root .ovq-q b { font-family: var(--num); font-size: 17px; }
+:root .ovf-row time { font-family: var(--num); font-size: 12px; }
+:root .ovf-need.on { box-shadow: inset 0 2px 0 var(--wait); }
+:root .ovq-a .logo.lg { width: 32px; height: 32px; }
+
+/* ---------- 动效：切页淡入、卡片悬停抬起发光、当前标签扫光（系统开了「减少动态效果」就全关） ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  :root .mode.on { animation: gmFade .32s cubic-bezier(.16,1,.3,1) both; }
+  :root .gm-in#home > * { animation: gmRise .42s cubic-bezier(.16,1,.3,1) both; }
+  :root .gm-in .ov-grid > .pj-card { animation: gmRise .45s cubic-bezier(.16,1,.3,1) both; }
+  :root .gm-in .ov-grid > .pj-card:nth-child(2) { animation-delay: .03s; } :root .gm-in .ov-grid > .pj-card:nth-child(3) { animation-delay: .06s; }
+  :root .gm-in .ov-grid > .pj-card:nth-child(4) { animation-delay: .09s; } :root .gm-in .ov-grid > .pj-card:nth-child(5) { animation-delay: .12s; }
+  :root .gm-in .ov-grid > .pj-card:nth-child(6) { animation-delay: .15s; } :root .gm-in .ov-grid > .pj-card:nth-child(n+7) { animation-delay: .18s; }
+  :root :is(.pj-card, .trl-card, .ovq-a, .ovf-row, .tk-item, .sitem, .btn, .hc-go, .dp-go) { transition: transform .18s cubic-bezier(.2,.8,.2,1), background-color .18s, border-color .18s, box-shadow .18s, filter .18s; }
+  :root :is(.pj-card, .trl-card):hover { transform: translateY(-2px); }
+  :root .pj-card:hover { box-shadow: 0 10px 30px -12px color-mix(in srgb, var(--cy) 35%, transparent); }
+  :root :is(.hc-go, .dp-go, .btn.hot):hover { filter: brightness(1.08); transform: translateY(-1px); }
+  :root :is(.hc-go, .dp-go, .btn.hot):active { transform: translateY(0); filter: brightness(.95); }
+  :root .tb-modes button.on { background-image: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--cy) 22%, transparent) 50%, transparent 70%); background-size: 250% 100%; animation: gmSweep 3.6s ease-in-out 1; }   /* 切过去时扫一遍就停：一直扫会让窗口闲着也每帧重画 */
+  :root .gm-in .trl-sec, :root .gm-in .ovf-sec, :root .gm-in.ov-squad { animation: gmRise .4s cubic-bezier(.16,1,.3,1) both; }
+  :root .gm-in .trl-sec:nth-child(2), :root .gm-in .ovf-sec:nth-child(2) { animation-delay: .05s; }
+  :root .gm-in .trl-sec:nth-child(3) { animation-delay: .1s; }
+}
+@keyframes gmFade { from { opacity: 0; } }
+@keyframes gmRise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes gmSweep { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
+
+:root .ovf-patrol { box-shadow: inset 0 2px 0 var(--cy); }
+:root .ovp-todo li::marker { color: var(--cy); font-family: var(--num); }
+:root .ovp-open { color: var(--cy); }
+
+/* 审片：字幕联动 */
+:root .vd-subs { background: var(--bg-pane); border-left-color: var(--gm-line); }
+:root .vd-subs-h b::before { content: '// '; color: var(--cy); font-family: var(--disp); }
+:root .vd-cue { border-radius: 0; }
+:root .vd-cue time { font-family: var(--num); font-size: 12px; }
+:root .vd-cue.now { background: color-mix(in srgb, var(--cy) 12%, transparent); box-shadow: inset 2px 0 0 var(--cy); }
+:root .vd-cue.now time { color: var(--cy); }
+:root .vd-subs-act button { border-radius: 0; border-color: var(--gm-line2); }
+:root .vd-subov { border-radius: 0; background: var(--hud-subov); }
+
+/* 新项目方案确认卡 */
+:root .plan-card { --c: 14px; border-radius: 0; border-color: color-mix(in srgb, var(--claude) 50%, transparent);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--claude) 12%, transparent), var(--bg-pane) 55%); box-shadow: inset 0 2px 0 var(--claude); }
+:root .pc-badge { font-family: var(--disp); letter-spacing: .04em; }
+:root :is(.pc-name, .pc-first, .pc-who button) { border-radius: 0; }
+:root .pc-ms li::marker { font-family: var(--num); }
+
+/* 对话结构卡片 */
+:root :is(.cv-chip, .cv-tools .cv-tl) { border-radius: 0; }
+:root .cv-chip em { border-radius: 0; background: var(--cy); color: var(--on-cy); }
+:root .cv-chip.write em { background: var(--run); }
+:root .cv-chip.ref { color: var(--cy); }
+:root .cv-tlist em { color: var(--cy); }
+:root .cv-tlist time { font-family: var(--num); font-size: 11.5px; }
+:root .trl-refit, :root .trl-refb img { border-radius: 0; }
+:root .trl-refit { border-color: var(--gm-line); }
+:root .trl-refit.on { border-color: var(--cy); }
+:root .vd-notepop, :root .vd-notepop input, :root .vd-np-a button { border-radius: 0; }
+:root .vd-notepop { border-color: rgba(255,193,69,.5); box-shadow: inset 0 2px 0 var(--wait), 0 20px 50px rgba(0,0,0,.6); }
+/* 终端结束条：「接着聊（原对话）」 */
+:root .term-end { background: rgba(255,193,69,.08); box-shadow: inset 0 1px 0 rgba(255,193,69,.35); }
+:root .term-end button.pri { border-radius: 0 !important; background: color-mix(in srgb, var(--cy) 6%, transparent) !important; color: var(--ink) !important; box-shadow: inset 0 0 0 1px var(--gm-line2) !important;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px)); }
+:root .term-end button.pri:hover { background: color-mix(in srgb, var(--cy) 16%, transparent) !important; }
+:root .qt-row { border-radius: 0; }
+/* 终端结束条在终端里面（终端在浅色下也是深底），字和按钮用深底配色 */
+:root .term-end { color: #DCE7F3; }
+:root .term-end span { color: #BAC7D9; }
+:root .term-end button.pri { color: #EEF5FF !important; background: rgba(111,231,255,.08) !important; box-shadow: inset 0 0 0 1px rgba(111,231,255,.4) !important; }
+:root .term-end button.pri:hover { background: rgba(111,231,255,.18) !important; }
+:root .dp-ref { border-radius: 0; color: var(--cy); border-color: var(--gm-line2); background: color-mix(in srgb, var(--cy) 8%, transparent); } :root .dp-ref.off { color: var(--ink-3); border-color: var(--gm-line); background: transparent; }
+:root .qs-big { font-family: var(--num); font-size: 48px; letter-spacing: 0; }
+
+/* ===== Gemini 终版评审修正（12-04） ===== */
+/* 终端格标题栏：标题能缩、按钮不缩，不再叠在一起 */
+:root .pane-head { overflow: hidden; }
+:root .pane-head > b, :root .pane-head .ph-sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:root .pane-head > .ph-live, :root .pane-head > .ph-chip, :root .pane-head > .ph-seg, :root .pane-head > .ph-btn, :root .pane-head > .ph-btns, :root .pane-head .logo { flex: none; }
+/* 终端在浅色 / 主题下也是深底：它的标题栏、结束条一律按深底配色 */
+:root .pane:has(.xterm-host) { --term-ink: #DCE7F3; }
+:root[data-theme="light"] .pane:has(.xterm-host) .pane-head, :root.skin .pane:has(.xterm-host) .pane-head { background: #0D1A30; border-bottom-color: rgba(111,231,255,.16); color: #BAC7D9; }
+:root[data-theme="light"] .pane:has(.xterm-host) .pane-head > b, :root.skin[data-theme="light"] .pane:has(.xterm-host) .pane-head > b { color: #EEF5FF; }
+:root[data-theme="light"] .pane:has(.xterm-host) .pane-head .ph-sub { color: #8396B0; }
+:root[data-theme="light"] .pane:has(.xterm-host) .pane-head .ph-btn { color: #BAC7D9; background: transparent; }
+:root[data-theme="light"] .pane:has(.xterm-host) .pane-head .ph-btn:hover { color: #fff; background: rgba(111,231,255,.14); }
+:root[data-theme="light"] .pane:has(.xterm-host) .pane-head .ph-seg { background: rgba(255,255,255,.06); border-color: rgba(111,231,255,.18); }
+:root[data-theme="light"] .pane:has(.xterm-host) .pane-head .ph-seg button { color: #8396B0; }
+:root[data-theme="light"] .pane:has(.xterm-host) .pane-head .ph-seg button.on { color: #EEF5FF; background: rgba(111,231,255,.2); }
+:root[data-theme="light"] .pane:has(.xterm-host) .ph-live.done { color: #8396B0; background: rgba(255,255,255,.06); }
+:root .term-end { background: #101C33 !important; border-top-color: rgba(255,193,69,.3) !important; box-shadow: inset 0 1px 0 rgba(255,193,69,.28); }
+:root.skin[data-theme="light"] { --term-bg: #0A1426; }
+/* 壁纸主题：默认的磨砂玻璃再实一点（壁纸再亮也压得住字），「氛围」档还是能多看到壁纸 */
+:root.skin { --bg-pane: color-mix(in srgb, var(--sk-glass-strong) var(--sk-k), transparent); --hud-side: color-mix(in srgb, var(--sk-glass-strong) var(--sk-k), transparent); }
+:root.skin[data-clear="balanced"] { --sk-k: 92%; }
+:root.skin[data-clear="ambient"] { --sk-k: 72%; }
+
+/* 浅色：预览工具栏里的「发给 Agent 改」跟着浅色走 */
+:root[data-theme="light"] .vd-ctrl button.pri { background: rgba(217,145,0,.1) !important; border: 1px solid rgba(154,107,0,.5) !important; color: #8A5A00 !important; }
+:root[data-theme="light"] .vd-ctrl button.pri:hover { background: rgba(217,145,0,.18) !important; }
+/* 深色：最淡一级的字再亮一点（图表刻度、「完成」、时间） */
+:root:not([data-theme="light"]) { --ink-4: #7A8BA8; }
+/* 全站造型统一：残留的药丸圆角改成 HUD 的小直角 */
+:root :is(.lvl-badge, .tb-ticker, #pills, .q, .qz, .recipe, .dp-chip, .hc-chip, .ov-recent-it, .proj-type, .pj-chip, .pj-ty, .ws-type, .tag, .ph-live, .ph-chip, .ov-sched, .ov-who-a, .ib-row, .sc-row, .cv-you, .cv-round, .or-kid, .rail-it, .ov-out, .home-video, .mp, .hc-input, .dp-input, kbd) { border-radius: 2px !important; }
+:root :is(.ov-out, .home-video, .mp) { border-radius: 0 !important; }
+/* 快捷键提示一律中性色 */
+:root .new-task kbd, :root .hc-go kbd, :root .dp-go kbd { color: rgba(255,255,255,.88); border-color: rgba(255,255,255,.35); background: transparent; }
+:root .new-task kbd { color: var(--ink-3); border-color: var(--border); }
+/* 标题前缀补齐 */
+:root :is(.ov-hub-h > b, .strip-title, .ov-outs-h b, .hcard-h b):not(:empty)::before { content: '// '; color: var(--cy); font-family: var(--disp); font-weight: 700; }
+/* 壁纸主题下选中态：字用强调色上的反白，霓虹偏灰的主题也看得清 */
+:root.skin :is(.seg button.on, .chip.on, .tb-modes button.on, .trl-flt button.on) { color: #fff !important; background: color-mix(in srgb, var(--cy) 38%, transparent) !important; }
+:root.skin[data-theme="light"] :is(.seg button.on, .chip.on, .tb-modes button.on, .trl-flt button.on) { color: #fff !important; background: color-mix(in srgb, var(--cy) 78%, #000 0%) !important; }
+/* 浅色主题（壁纸）下：「回项目首页」等按钮跟着主题强调色，不再漏出默认的冷蓝 */
+:root.skin .back-proj { color: var(--cy) !important; border-color: color-mix(in srgb, var(--cy) 45%, transparent) !important; }
+:root .sec::before { content: "// "; color: var(--cy); font-family: var(--disp); }
+/* 格子标题栏右侧的按钮组：排进标题栏里（以前是浮在右边盖住状态签），标题自己缩 */
+:root .pane-head .ph-actions { position: static !important; transform: none !important; padding-left: 0 !important; background: none !important; flex: none; margin-left: 4px; opacity: .55; pointer-events: auto; }
+:root .pane:hover .pane-head .ph-actions, :root .pane.focus .pane-head .ph-actions { opacity: 1; }
+:root[data-theme="light"] .pane:has(.xterm-host) .pane-head .ph-actions .ph-btn { color: #BAC7D9; }
+/* 顶上路径条的「视频项目」和左边的「视频」用同一个类型色 */
+:root .type-sel.t-video { background: rgba(232,123,85,.14); color: #F49B7A; border-color: rgba(232,123,85,.38); }
+:root .type-sel.t-post { background: rgba(244,93,154,.14); color: #FF8AB8; border-color: rgba(244,93,154,.38); }
+:root .type-sel.t-software { background: rgba(94,139,255,.15); color: #8BB0FF; border-color: rgba(94,139,255,.38); }
+:root .type-sel.t-data { background: rgba(52,211,153,.13); color: #6EE7B7; border-color: rgba(52,211,153,.36); }
+:root .type-sel.t-research { background: rgba(142,123,255,.15); color: #B5A6FF; border-color: rgba(142,123,255,.38); }
+:root .type-sel.t-library { background: var(--hud-chip); color: var(--ink-2); border-color: var(--border); }
+:root[data-theme="light"] .type-sel.t-video { color: #C2410C; } :root[data-theme="light"] .type-sel.t-post { color: #BE185D; } :root[data-theme="light"] .type-sel.t-software { color: #1D4ED8; }
+:root[data-theme="light"] .type-sel.t-data { color: #047857; } :root[data-theme="light"] .type-sel.t-research { color: #6D28D9; }
+
+/* ===== Gemini 复审修正 ===== */
+/* 壁纸主题下：没有卡片包着的那几行（总览筛选栏、路径条）也给一块玻璃底 */
+:root.skin .ov-tools { background: var(--bg-pane); padding: 6px 8px; box-shadow: inset 0 0 0 1px var(--border-subtle); }
+:root.skin #wsbar { background: color-mix(in srgb, var(--sk-glass-strong) var(--sk-k), transparent); }
+/* 选中的标签上的快捷键提示看得清 */
+:root .tb-modes button.on kbd { color: inherit; opacity: .7; }
+/* 左栏任务卡第二行：「终端」标签不占位（悬停卡片能看到），状态 · 子任务 · 产出完整显示 */
+:root .tkc-m .tag:not(.par) { display: none; }
+/* 顶栏中间的状态条也是 HUD 小直角 */
+:root .tick { border-radius: 2px !important; }
+/* 额度卡片立绘再往下一点，不压卡片头的数字 */
+:root .qs-pic { top: 54px; height: 100px; }
+/* 两页派活主按钮一样高（都撑满输入框高度） */
+:root :is(.hc-row, .ov-hub-row) { align-items: stretch; }
+:root :is(.hc-row, .ov-hub-row) .hc-go { align-self: stretch; height: auto; }
+
+/* ===== Gemini 终审收尾 ===== */
+/* ⌘L：浅色下也是中性色 */
+:root .new-task kbd, :root[data-theme="light"] .new-task kbd { color: var(--ink-3) !important; border-color: var(--border) !important; background: transparent !important; }
+/* 浅色 / 主题：「在跑」「LIVE」绿底配白字（深色下还是黑字） */
+:root[data-theme="light"] :is(.tag.run, .ovq-st.run, .sx.run) { color: #fff !important; }
+/* 主题：项目大脑的顶线 / 图标跟主题强调色，不漏冷紫 */
+:root.skin :is(.home-card.brain, .trl-b, .pb2) { box-shadow: inset 0 2px 0 var(--cy) !important; }
+:root.skin .home-card.brain .br-ic { color: var(--cy); }
+:root .tick .ib-ch { color: var(--ink-3); }
+
+/* 壁纸主题下：弹出菜单底色实一点，后面卡片的字不透出来 */
+:root.skin :is(.more-pop, #pj-menu) { background: color-mix(in srgb, var(--sk-glass-strong) 97%, transparent) !important; backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }

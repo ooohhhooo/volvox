@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "胶片 · Grok",
+    "en": "Retro · Grok"
+  },
+  "category": "cast",
+  "order": 24,
+  "mode": "dark",
+  "family": "retro",
+  "agent": "grokbuild",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#f5f0e7",
+    "ink2": "rgba(245,240,231,0.74)",
+    "ink3": "rgba(245,240,231,0.56)",
+    "ink4": "rgba(245,240,231,0.4)",
+    "accent": "#e2b55e",
+    "accentSoft": "#ebcb8e",
+    "focus": "#e8c47e",
+    "surface": "rgba(3,3,4,0.5)",
+    "glass": "rgba(3,3,4,0.6)",
+    "glassSoft": "rgba(3,3,4,0.5)",
+    "glassStrong": "rgba(3,3,4,0.78)",
+    "border": "rgba(245,240,231,0.14)",
+    "borderSoft": "rgba(245,240,231,0.07)",
+    "borderStrong": "rgba(226,181,94,0.3)",
+    "blur": "8px",
+    "hover": "rgba(245,240,231,0.09)",
+    "selection": "rgba(226,181,94,0.22)",
+    "scrimTop": "rgba(3,3,4,0.2)",
+    "scrimMid": "rgba(3,3,4,0.28)",
+    "scrimBot": "rgba(3,3,4,0.5)",
+    "baseColor": "#030304"
+  }
+}

@@ -1,0 +1,86 @@
+/* Volvox · 主题层（skin.js 往 :root.skin 写变量）
+ * 三层：最底下壁纸 → 一层上浅下深的暗化遮罩（保证字看得清）→ 各个面板做磨砂玻璃透出壁纸。
+ * 只给大容器加 backdrop-filter（顶栏、侧栏、面板），小卡片只用半透明底，避免卡顿。
+ * Claude/Codex/Gemini 三家的颜色不跟主题变，状态判断靠它们。
+ */
+:root.skin {
+  --sk-glass: rgba(16,18,24,.6); --sk-glass-soft: rgba(18,20,28,.5); --sk-glass-strong: rgba(12,14,20,.78);
+  --sk-border: rgba(255,255,255,.12); --sk-border-soft: rgba(255,255,255,.06); --sk-border-strong: rgba(255,255,255,.22);
+  --sk-hover: rgba(255,255,255,.08); --sk-selection: rgba(255,255,255,.14); --sk-blur: 8px;
+  --sk-scrim-top: rgba(8,8,10,.26); --sk-scrim-mid: rgba(8,8,10,.34); --sk-scrim-bot: rgba(5,5,7,.6); --sk-base: #0B0C0F;
+  --sk-accent: var(--claude); --sk-focus: var(--sk-accent);
+  --bg-chassis: transparent;
+  /* 通透度三档：专注 1 / 均衡 .8 / 氛围 .6（玻璃越透，模糊越重，保证字还看得清） */
+  --sk-k: 80%;
+  --bg-shell: color-mix(in srgb, var(--sk-glass-soft) var(--sk-k), transparent);
+  --bg-chrome: color-mix(in srgb, var(--sk-glass-soft) var(--sk-k), transparent);
+  --bg-pane: color-mix(in srgb, var(--sk-glass) var(--sk-k), transparent);
+  --bg-elevated: var(--sk-hover);
+  --bg-hover: var(--sk-selection);
+  --border-subtle: var(--sk-border-soft); --border: var(--sk-border); --border-strong: var(--sk-border-strong);
+  --specular: inset 0 1px 0 rgba(255,255,255,.06);
+}
+:root.skin[data-skin-mode="light"] { --specular: inset 0 1px 0 rgba(255,255,255,.55); }
+
+html.skin, html.skin body { background: var(--sk-base); }
+html.skin body::before { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: var(--sk-bg, none) var(--sk-pos) / var(--sk-fit) no-repeat, var(--sk-base); }
+html.skin body::after { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(180deg, var(--sk-scrim-top) 0%, var(--sk-scrim-mid) 50%, var(--sk-scrim-bot) 100%); }
+html.skin #app { z-index: 1; }
+
+/* 磨砂玻璃：只给大块 */
+html.skin #titlebar, html.skin #side, html.skin #wsbar, html.skin .pane, html.skin .skin-glass {
+  -webkit-backdrop-filter: blur(var(--sk-blur)) saturate(120%); backdrop-filter: blur(var(--sk-blur)) saturate(120%); }
+html.skin #titlebar { background: color-mix(in srgb, var(--sk-glass-soft) var(--sk-k), transparent); }
+html.skin #side { background: color-mix(in srgb, var(--sk-glass) var(--sk-k), transparent); }
+:root.skin[data-clear="focus"] { --sk-k: 100%; }
+:root.skin[data-clear="ambient"] { --sk-k: 58%; }
+:root.skin[data-clear="ambient"] #titlebar, :root.skin[data-clear="ambient"] #side, :root.skin[data-clear="ambient"] #wsbar, :root.skin[data-clear="ambient"] .pane {
+  -webkit-backdrop-filter: blur(calc(var(--sk-blur) + 8px)) saturate(130%); backdrop-filter: blur(calc(var(--sk-blur) + 8px)) saturate(130%); }
+.skin-clear { display: inline-flex; margin-left: auto; padding: 2px; border-radius: 8px; background: rgba(127,127,127,.14); }
+.skin-clear button { padding: 3px 9px; border-radius: 6px; font: 600 11px var(--sans); color: inherit; opacity: .6; }
+.skin-clear button.on { background: rgba(127,127,127,.28); opacity: 1; }
+html.skin #stage, html.skin #strip, html.skin #grid { background: transparent; }
+
+/* 终端、视频、代码保持实底，字最清楚 */
+html.skin .pane:has(.xterm-host), html.skin .xterm-host { background: var(--sk-glass-strong); }
+
+::selection { background: var(--sk-selection, rgba(120,150,255,.3)); }
+html.skin :focus-visible { outline-color: var(--sk-focus); }
+
+/* ---------- 主题按钮 + 选择面板 ---------- */
+.skin-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 28px; border-radius: 9px;
+  border: 1px solid var(--border-subtle); background: var(--bg-shell); color: var(--ink-2); margin-right: 6px; }
+.skin-btn:hover { border-color: var(--border); color: var(--ink); }
+html.skin .skin-btn { color: var(--sk-accent); }
+.skin-pop { position: fixed; z-index: 70; width: 660px; max-height: min(640px, 80vh); display: flex; flex-direction: column;
+  background: rgba(16,18,24,.92); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid rgba(255,255,255,.12); border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.5); color: #E8EAF0; }
+:root[data-theme="light"] .skin-pop { background: rgba(250,248,244,.92); border-color: rgba(15,23,42,.12); color: #1F2430; box-shadow: 0 24px 60px rgba(15,23,42,.18); }
+.skin-head { padding: 14px 16px 10px; display: flex; align-items: baseline; gap: 10px; }
+.skin-head b { font: 700 14px var(--sans); }
+.skin-head span { font-size: 11.5px; opacity: .6; }
+.skin-body { overflow-y: auto; padding: 0 12px 14px; }
+.skin-cat { font: 600 10.5px var(--sans); letter-spacing: .06em; opacity: .55; margin: 12px 4px 8px; }
+.skin-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.skin-grid.fam { grid-template-columns: repeat(5, minmax(0, 1fr)); }   /* 角色主题一套一行：群像 + 四个角色 */
+.skin-card { min-width: 0; text-align: left; border-radius: 10px; padding: 0; color: inherit; }
+.skin-thumb { position: relative; aspect-ratio: 16/10; border-radius: 9px; background: #222 center / cover no-repeat; box-shadow: 0 0 0 1px rgba(255,255,255,.1);
+  transition: box-shadow var(--snap), transform var(--snap); }
+.skin-thumb.none { background: linear-gradient(135deg, #14161B, #0B0C0F); }
+:root[data-theme="light"] .skin-thumb.none { background: linear-gradient(135deg, #FFFFFF, #ECEFF5); }
+.skin-dot { position: absolute; right: 6px; bottom: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
+.skin-card:hover .skin-thumb { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255,255,255,.28), 0 6px 16px rgba(0,0,0,.3); }
+.skin-card.on .skin-thumb { box-shadow: 0 0 0 2px var(--acc, #8FA6FF), 0 6px 16px rgba(0,0,0,.3); }
+.skin-card.on .skin-thumb.none { box-shadow: 0 0 0 2px #8FA6FF; }
+.skin-nm { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 6px 2px 0; font: 600 12px var(--sans); }
+.skin-nm { min-width: 0; } .skin-nm b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; font: inherit; }
+.skin-nm span { font: 500 10.5px var(--sans); opacity: .5; white-space: nowrap; flex: none; }
+.skin-add .skin-thumb { display: grid; place-items: center; border: 1px dashed rgba(255,255,255,.22); box-shadow: none; }
+:root[data-theme="light"] .skin-add .skin-thumb { border-color: rgba(15,23,42,.2); }
+.skin-add .skin-thumb span { font: 300 26px/1 var(--sans); opacity: .6; }
+.skin-del { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 50%; display: none; place-items: center;
+  background: rgba(0,0,0,.6); color: #fff; font: 600 12px/1 var(--sans); font-style: normal; cursor: pointer; }
+.skin-card:hover .skin-del { display: grid; }
+

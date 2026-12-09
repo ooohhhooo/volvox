@@ -1,0 +1,37 @@
+# macOS 和外接盘（exFAT）自动生成的附带文件
+._*
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+
+# 本地工作目录、打包产物
+/dist/
+/.claude/
+/.agentbar/
+/.impeccable/
+/.volvox/
+/测试/
+/归档/
+/设计评审/
+/进度.md
+
+# 运行时文件（令牌、缓存、密钥）万一出现在源码目录
+app-token
+app-otc
+term-token
+ext-token
+mobile-token
+.volc_key
+*.pickle
+*.pickle.cold
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.log
+chrome-extension/config.js
+
+# 热榜抓取服务不在开源版里
+/xuanti/

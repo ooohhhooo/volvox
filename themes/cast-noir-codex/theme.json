@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "暗调 · Codex",
+    "en": "Noir · Codex"
+  },
+  "category": "cast",
+  "order": 12,
+  "mode": "dark",
+  "family": "noir",
+  "agent": "codex",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#f2eff0",
+    "ink2": "rgba(242,239,240,0.74)",
+    "ink3": "rgba(242,239,240,0.56)",
+    "ink4": "rgba(242,239,240,0.4)",
+    "accent": "#b49cf0",
+    "accentSoft": "#cabaf4",
+    "focus": "#c3b0f3",
+    "surface": "rgba(2,3,4,0.5)",
+    "glass": "rgba(2,3,4,0.6)",
+    "glassSoft": "rgba(2,3,4,0.5)",
+    "glassStrong": "rgba(2,3,4,0.78)",
+    "border": "rgba(242,239,240,0.14)",
+    "borderSoft": "rgba(242,239,240,0.07)",
+    "borderStrong": "rgba(180,156,240,0.3)",
+    "blur": "8px",
+    "hover": "rgba(242,239,240,0.09)",
+    "selection": "rgba(180,156,240,0.22)",
+    "scrimTop": "rgba(2,3,4,0.22)",
+    "scrimMid": "rgba(2,3,4,0.3)",
+    "scrimBot": "rgba(2,3,4,0.5)",
+    "baseColor": "#020304"
+  }
+}

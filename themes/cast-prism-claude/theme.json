@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "棱镜 · Claude",
+    "en": "Prism · Claude"
+  },
+  "category": "cast",
+  "order": 91,
+  "mode": "light",
+  "family": "prism",
+  "agent": "claude",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#2d2522",
+    "ink2": "rgba(45,37,34,0.76)",
+    "ink3": "rgba(45,37,34,0.58)",
+    "ink4": "rgba(45,37,34,0.42)",
+    "accent": "#aa6c42",
+    "accentSoft": "#c89f84",
+    "focus": "#aa6c42",
+    "surface": "rgba(250,246,246,0.5)",
+    "glass": "rgba(250,246,246,0.66)",
+    "glassSoft": "rgba(250,246,246,0.54)",
+    "glassStrong": "rgba(250,246,246,0.84)",
+    "border": "rgba(45,37,34,0.12)",
+    "borderSoft": "rgba(45,37,34,0.06)",
+    "borderStrong": "rgba(170,108,66,0.35)",
+    "blur": "10px",
+    "hover": "rgba(45,37,34,0.06)",
+    "selection": "rgba(170,108,66,0.18)",
+    "scrimTop": "rgba(250,246,246,0.26)",
+    "scrimMid": "rgba(250,246,246,0.31)",
+    "scrimBot": "rgba(250,246,246,0.39)",
+    "baseColor": "#faf6f6"
+  }
+}

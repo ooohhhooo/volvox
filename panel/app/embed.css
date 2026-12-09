@@ -1,0 +1,26 @@
+/* 任务页 / 额度页嵌进工作台时：换成工作台的设计语言（暗房广播控制台），去掉它们自己的页面切换 */
+:root {
+  --bg: #0B0D12; --panel: #11141B; --hover: #202634; --line: rgba(255,255,255,.08); --edge: rgba(255,255,255,.14);
+  --track: rgba(255,255,255,.07); --fill: #A7B0C2; --tick: #F3F5FA;
+  --ink: #F3F5FA; --ink-2: #A7B0C2; --ink-3: #697387;
+  --run: #34D399; --ok: #7E889B; --warn: #FBBF24; --bad: #F87171;
+  --brand-claude: #E87B55; --brand-codex: #5E8BFF; --brand-gemini: #8E7BFF; --brand-chatcut: #F45D9A;
+  --radius: 10px;
+}
+:root.light {
+  --bg: #ECEFF5; --panel: #FFFFFF; --hover: #E8ECF4; --line: rgba(15,23,42,.09); --edge: rgba(15,23,42,.16);
+  --track: rgba(15,23,42,.08); --fill: #4B5563; --tick: #111827;
+  --ink: #111827; --ink-2: #4B5563; --ink-3: #6B7280;
+  --run: #059669; --ok: #6B7280; --warn: #D98806; --bad: #DC2626;
+  --brand-claude: #D9623A; --brand-codex: #3B6EF5; --brand-gemini: #6E56CF;
+  color-scheme: light;
+}
+.nav-seg { display: none !important; }
+.topbar { background: #0F1218; } :root.light .topbar { background: #F4F6FA; }
+img[src*="/assets/agent-"] { border-radius: 6px; background: #1A2238; box-shadow: 0 0 0 1px rgba(255,255,255,.12); }
+img[src*="agent-gemini.svg"] { padding: 3px; background: linear-gradient(145deg,#171D35,#1E1736); object-fit: contain; }
+:root.light img[src*="/assets/agent-"] { background: #EEF2FF; box-shadow: 0 1px 3px rgba(15,23,42,.14); }
+:root.light img[src*="agent-codex.png"] { background: #1A2238; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.08); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+:root.light ::-webkit-scrollbar-thumb { background: rgba(15,23,42,.14); background-clip: padding-box; }

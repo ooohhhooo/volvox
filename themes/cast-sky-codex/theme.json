@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "晴空 · Codex",
+    "en": "Sky · Codex"
+  },
+  "category": "cast",
+  "order": 82,
+  "mode": "light",
+  "family": "sky",
+  "agent": "codex",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#282531",
+    "ink2": "rgba(40,37,49,0.76)",
+    "ink3": "rgba(40,37,49,0.58)",
+    "ink4": "rgba(40,37,49,0.42)",
+    "accent": "#8270ad",
+    "accentSoft": "#aea2ca",
+    "focus": "#8270ad",
+    "surface": "rgba(244,247,254,0.5)",
+    "glass": "rgba(244,247,254,0.66)",
+    "glassSoft": "rgba(244,247,254,0.54)",
+    "glassStrong": "rgba(244,247,254,0.84)",
+    "border": "rgba(40,37,49,0.12)",
+    "borderSoft": "rgba(40,37,49,0.06)",
+    "borderStrong": "rgba(130,112,173,0.35)",
+    "blur": "10px",
+    "hover": "rgba(40,37,49,0.06)",
+    "selection": "rgba(130,112,173,0.18)",
+    "scrimTop": "rgba(244,247,254,0.24)",
+    "scrimMid": "rgba(244,247,254,0.29)",
+    "scrimBot": "rgba(244,247,254,0.37)",
+    "baseColor": "#f4f7fe"
+  }
+}

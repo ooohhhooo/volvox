@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volvox</title>
+<link rel="icon" href="/assets/app-icon.png">
+<link rel="stylesheet" href="/vendor/xterm.css">
+<!-- 工作台样式：app.css 拆成了下面 6 个文件，必须按这个顺序加载（说明见 app.css 开头） -->
+<link rel="stylesheet" href="/app/app.css">
+<link rel="stylesheet" href="/app/app-workbench.css">
+<link rel="stylesheet" href="/app/app-pages.css">
+<link rel="stylesheet" href="/app/app-panels.css">
+<link rel="stylesheet" href="/app/app-chat.css">
+<link rel="stylesheet" href="/app/app-tools.css">
+<link rel="stylesheet" href="/app/skin.css">
+<link rel="stylesheet" href="/app/game.css">
+<link rel="stylesheet" href="/app/hot.css">
+<link rel="stylesheet" href="/app/coach.css">
+<script>
+  window.APP_TOKEN = '__APP_TOKEN__';
+  window.TERM_TOKEN = '__TERM_TOKEN__';
+  window.TERM_PORT = '__TERM_PORT__';
+</script>
+<script src="/vendor/xterm.js"></script>
+<script src="/vendor/xterm-fit.js"></script>
+<script src="/vendor/xterm-webgl.js"></script>
+<script src="/vendor/xterm-unicode11.js"></script>
+<script src="/vendor/xterm-links.js"></script>
+<script src="/vendor/xterm-search.js"></script>
+<script src="/vendor/marked.js"></script>
+<script src="/vendor/purify.js"></script>
+<script src="/vendor/highlight.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="titlebar">
+    <div class="tb-lights"></div>
+    <div class="tb-brand"><img class="tb-icon" src="/assets/app-icon.png" alt=""><b>Volvox</b></div>
+    <nav class="tb-modes" id="modes">
+      <button data-mode="work">工作台<kbd>⌘1</kbd></button>
+      <button data-mode="tasks" title="所有项目的所有任务放在一页看（包括在 cmux、Codex 桌面版里开的），点一个就跳到它所在项目的任务页">全部任务<kbd>⌘2</kbd></button>
+      <button data-mode="quota">额度<kbd>⌘3</kbd></button>
+      <button data-mode="toolbox" title="这台 Mac 上四位伙伴能用的 MCP、Skill 和命令行工具">工具箱<kbd>⌘4</kbd></button>
+      <button data-mode="hot" title="选题台的热榜：各平台榜单、监测账号、抓取设置">热榜<kbd>⌘5</kbd></button>
+    </nav>
+    <div class="tb-crumb" id="crumb"></div>
+    <div class="tb-right">
+      <div class="tb-quota" id="quota"></div>
+      <button class="tb-search" id="openSearch"><span>找文件</span><kbd>⌘P</kbd></button>
+    </div>
+  </header>
+  <main id="main">
+    <section id="mode-work" class="mode">
+      <aside id="side"></aside>
+      <div id="stage">
+        <div id="wsbar"></div>
+        <div id="home"></div>
+        <div id="grid"></div>
+        <div id="dispatch"></div>
+        <div id="strip"></div>
+      </div>
+    </section>
+    <section id="mode-tasks" class="mode"></section>
+    <section id="mode-quota" class="mode"></section>
+    <section id="mode-toolbox" class="mode"></section>
+    <section id="mode-hot" class="mode"></section>
+  </main>
+</div>
+<div id="overlay"></div>
+<div id="toasts"></div>
+<script src="/app/viewers.js"></script>
+<script src="/app/tasks.js"></script>
+<script src="/app/quota.js"></script>
+<script src="/app/taskpage.js"></script>
+<script src="/app/overview.js"></script>
+<script src="/app/i18n.js"></script>
+<script src="/app/skin.js"></script>
+<script src="/app/brain.js"></script>
+<script src="/app/taskrail.js"></script>
+<script src="/app/plancard.js"></script>
+<script src="/app/coach.js"></script>
+<script src="/app/setup.js"></script>
+<script src="/app/perm.js"></script>
+<script src="/app/chat.js"></script>
+<script src="/app/review.js"></script>
+<script src="/app/dispatch.js"></script>
+<script src="/app/voice.js"></script>
+<script src="/app/hub.js"></script>
+<script src="/app/direct.js"></script>
+<script src="/app/toolbox.js"></script>
+<script src="/app/hot.js"></script>
+<!-- 主程序：app.js 按功能拆成了下面 7 个文件，必须按这个顺序加载（说明见 app.js 开头） -->
+<script src="/app/app.js"></script>
+<script src="/app/app-panes.js"></script>
+<script src="/app/app-term.js"></script>
+<script src="/app/app-side.js"></script>
+<script src="/app/app-dispatch.js"></script>
+<script src="/app/app-shell.js"></script>
+<script src="/app/app-boot.js"></script>
+</body>
+</html>

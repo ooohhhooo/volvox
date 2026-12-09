@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "水墨 · Gemini",
+    "en": "Ink · Gemini"
+  },
+  "category": "cast",
+  "order": 33,
+  "mode": "dark",
+  "family": "ink",
+  "agent": "gemini",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#f0eff1",
+    "ink2": "rgba(240,239,241,0.74)",
+    "ink3": "rgba(240,239,241,0.56)",
+    "ink4": "rgba(240,239,241,0.4)",
+    "accent": "#96a0ff",
+    "accentSoft": "#b6bcff",
+    "focus": "#abb3ff",
+    "surface": "rgba(5,5,5,0.5)",
+    "glass": "rgba(5,5,5,0.6)",
+    "glassSoft": "rgba(5,5,5,0.5)",
+    "glassStrong": "rgba(5,5,5,0.78)",
+    "border": "rgba(240,239,241,0.14)",
+    "borderSoft": "rgba(240,239,241,0.07)",
+    "borderStrong": "rgba(150,160,255,0.3)",
+    "blur": "8px",
+    "hover": "rgba(240,239,241,0.09)",
+    "selection": "rgba(150,160,255,0.22)",
+    "scrimTop": "rgba(5,5,5,0.2)",
+    "scrimMid": "rgba(5,5,5,0.28)",
+    "scrimBot": "rgba(5,5,5,0.5)",
+    "baseColor": "#050505"
+  }
+}

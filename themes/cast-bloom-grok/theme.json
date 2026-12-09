@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "花风 · Grok",
+    "en": "Bloom · Grok"
+  },
+  "category": "cast",
+  "order": 104,
+  "mode": "light",
+  "family": "bloom",
+  "agent": "grokbuild",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#2c2823",
+    "ink2": "rgba(44,40,35,0.76)",
+    "ink3": "rgba(44,40,35,0.58)",
+    "ink4": "rgba(44,40,35,0.42)",
+    "accent": "#a38244",
+    "accentSoft": "#c3ae85",
+    "focus": "#a38244",
+    "surface": "rgba(254,241,233,0.5)",
+    "glass": "rgba(254,241,233,0.66)",
+    "glassSoft": "rgba(254,241,233,0.54)",
+    "glassStrong": "rgba(254,241,233,0.84)",
+    "border": "rgba(44,40,35,0.12)",
+    "borderSoft": "rgba(44,40,35,0.06)",
+    "borderStrong": "rgba(163,130,68,0.35)",
+    "blur": "10px",
+    "hover": "rgba(44,40,35,0.06)",
+    "selection": "rgba(163,130,68,0.18)",
+    "scrimTop": "rgba(254,241,233,0.22)",
+    "scrimMid": "rgba(254,241,233,0.27)",
+    "scrimBot": "rgba(254,241,233,0.35)",
+    "baseColor": "#fef1e9"
+  }
+}

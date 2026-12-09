@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "全息 · Codex",
+    "en": "Holo · Codex"
+  },
+  "category": "cast",
+  "order": 42,
+  "mode": "dark",
+  "family": "holo",
+  "agent": "codex",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#f2eff0",
+    "ink2": "rgba(242,239,240,0.74)",
+    "ink3": "rgba(242,239,240,0.56)",
+    "ink4": "rgba(242,239,240,0.4)",
+    "accent": "#b49cf0",
+    "accentSoft": "#cabaf4",
+    "focus": "#c3b0f3",
+    "surface": "rgba(0,1,3,0.5)",
+    "glass": "rgba(0,1,3,0.6)",
+    "glassSoft": "rgba(0,1,3,0.5)",
+    "glassStrong": "rgba(0,1,3,0.78)",
+    "border": "rgba(242,239,240,0.14)",
+    "borderSoft": "rgba(242,239,240,0.07)",
+    "borderStrong": "rgba(180,156,240,0.3)",
+    "blur": "8px",
+    "hover": "rgba(242,239,240,0.09)",
+    "selection": "rgba(180,156,240,0.22)",
+    "scrimTop": "rgba(0,1,3,0.2)",
+    "scrimMid": "rgba(0,1,3,0.28)",
+    "scrimBot": "rgba(0,1,3,0.5)",
+    "baseColor": "#000103"
+  }
+}

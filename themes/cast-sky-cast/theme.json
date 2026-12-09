@@ -1,0 +1,37 @@
+{
+  "displayName": {
+    "zh": "晴空 · 四人",
+    "en": "Sky · Cast"
+  },
+  "category": "cast",
+  "order": 80,
+  "mode": "light",
+  "family": "sky",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#2d2927",
+    "ink2": "rgba(45,41,39,0.76)",
+    "ink3": "rgba(45,41,39,0.58)",
+    "ink4": "rgba(45,41,39,0.42)",
+    "accent": "#a68d63",
+    "accentSoft": "#c5b59a",
+    "focus": "#a68d63",
+    "surface": "rgba(243,248,254,0.5)",
+    "glass": "rgba(243,248,254,0.66)",
+    "glassSoft": "rgba(243,248,254,0.54)",
+    "glassStrong": "rgba(243,248,254,0.84)",
+    "border": "rgba(45,41,39,0.12)",
+    "borderSoft": "rgba(45,41,39,0.06)",
+    "borderStrong": "rgba(166,141,99,0.35)",
+    "blur": "10px",
+    "hover": "rgba(45,41,39,0.06)",
+    "selection": "rgba(166,141,99,0.18)",
+    "scrimTop": "rgba(243,248,254,0.24)",
+    "scrimMid": "rgba(243,248,254,0.29)",
+    "scrimBot": "rgba(243,248,254,0.37)",
+    "baseColor": "#f3f8fe"
+  }
+}

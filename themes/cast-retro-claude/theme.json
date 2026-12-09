@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "胶片 · Claude",
+    "en": "Retro · Claude"
+  },
+  "category": "cast",
+  "order": 21,
+  "mode": "dark",
+  "family": "retro",
+  "agent": "claude",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#f5eee7",
+    "ink2": "rgba(245,238,231,0.74)",
+    "ink3": "rgba(245,238,231,0.56)",
+    "ink4": "rgba(245,238,231,0.4)",
+    "accent": "#ec965c",
+    "accentSoft": "#f2b68d",
+    "focus": "#f0ab7d",
+    "surface": "rgba(6,4,4,0.5)",
+    "glass": "rgba(6,4,4,0.6)",
+    "glassSoft": "rgba(6,4,4,0.5)",
+    "glassStrong": "rgba(6,4,4,0.78)",
+    "border": "rgba(245,238,231,0.14)",
+    "borderSoft": "rgba(245,238,231,0.07)",
+    "borderStrong": "rgba(236,150,92,0.3)",
+    "blur": "8px",
+    "hover": "rgba(245,238,231,0.09)",
+    "selection": "rgba(236,150,92,0.22)",
+    "scrimTop": "rgba(6,4,4,0.2)",
+    "scrimMid": "rgba(6,4,4,0.28)",
+    "scrimBot": "rgba(6,4,4,0.5)",
+    "baseColor": "#060404"
+  }
+}

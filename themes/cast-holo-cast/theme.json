@@ -1,0 +1,37 @@
+{
+  "displayName": {
+    "zh": "全息 · 四人",
+    "en": "Holo · Cast"
+  },
+  "category": "cast",
+  "order": 40,
+  "mode": "dark",
+  "family": "holo",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#f5f1ea",
+    "ink2": "rgba(245,241,234,0.74)",
+    "ink3": "rgba(245,241,234,0.56)",
+    "ink4": "rgba(245,241,234,0.4)",
+    "accent": "#e6c48a",
+    "accentSoft": "#eed6ad",
+    "focus": "#ebd0a1",
+    "surface": "rgba(0,0,2,0.5)",
+    "glass": "rgba(0,0,2,0.6)",
+    "glassSoft": "rgba(0,0,2,0.5)",
+    "glassStrong": "rgba(0,0,2,0.78)",
+    "border": "rgba(245,241,234,0.14)",
+    "borderSoft": "rgba(245,241,234,0.07)",
+    "borderStrong": "rgba(230,196,138,0.3)",
+    "blur": "8px",
+    "hover": "rgba(245,241,234,0.09)",
+    "selection": "rgba(230,196,138,0.22)",
+    "scrimTop": "rgba(0,0,2,0.2)",
+    "scrimMid": "rgba(0,0,2,0.28)",
+    "scrimBot": "rgba(0,0,2,0.5)",
+    "baseColor": "#000002"
+  }
+}

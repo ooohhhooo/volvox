@@ -1,0 +1,37 @@
+{
+  "displayName": {
+    "zh": "胶片 · 四人",
+    "en": "Retro · Cast"
+  },
+  "category": "cast",
+  "order": 20,
+  "mode": "dark",
+  "family": "retro",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#f5f1ea",
+    "ink2": "rgba(245,241,234,0.74)",
+    "ink3": "rgba(245,241,234,0.56)",
+    "ink4": "rgba(245,241,234,0.4)",
+    "accent": "#e6c48a",
+    "accentSoft": "#eed6ad",
+    "focus": "#ebd0a1",
+    "surface": "rgba(6,4,6,0.5)",
+    "glass": "rgba(6,4,6,0.6)",
+    "glassSoft": "rgba(6,4,6,0.5)",
+    "glassStrong": "rgba(6,4,6,0.78)",
+    "border": "rgba(245,241,234,0.14)",
+    "borderSoft": "rgba(245,241,234,0.07)",
+    "borderStrong": "rgba(230,196,138,0.3)",
+    "blur": "8px",
+    "hover": "rgba(245,241,234,0.09)",
+    "selection": "rgba(230,196,138,0.22)",
+    "scrimTop": "rgba(6,4,6,0.2)",
+    "scrimMid": "rgba(6,4,6,0.28)",
+    "scrimBot": "rgba(6,4,6,0.5)",
+    "baseColor": "#060406"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "晴空 · Gemini",
+    "en": "Sky · Gemini"
+  },
+  "category": "cast",
+  "order": 83,
+  "mode": "light",
+  "family": "sky",
+  "agent": "gemini",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#252633",
+    "ink2": "rgba(37,38,51,0.76)",
+    "ink3": "rgba(37,38,51,0.58)",
+    "ink4": "rgba(37,38,51,0.42)",
+    "accent": "#6c73b8",
+    "accentSoft": "#9fa4d1",
+    "focus": "#6c73b8",
+    "surface": "rgba(246,249,254,0.5)",
+    "glass": "rgba(246,249,254,0.66)",
+    "glassSoft": "rgba(246,249,254,0.54)",
+    "glassStrong": "rgba(246,249,254,0.84)",
+    "border": "rgba(37,38,51,0.12)",
+    "borderSoft": "rgba(37,38,51,0.06)",
+    "borderStrong": "rgba(108,115,184,0.35)",
+    "blur": "10px",
+    "hover": "rgba(37,38,51,0.06)",
+    "selection": "rgba(108,115,184,0.18)",
+    "scrimTop": "rgba(246,249,254,0.25)",
+    "scrimMid": "rgba(246,249,254,0.3)",
+    "scrimBot": "rgba(246,249,254,0.38)",
+    "baseColor": "#f6f9fe"
+  }
+}

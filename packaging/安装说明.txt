@@ -1,0 +1,50 @@
+Volvox · 安装说明
+================
+
+Volvox 是一个 Mac 上的多 Agent 调度台：在一个地方给 Claude Code、Codex、Gemini（agy）、Grok Bot 派活、看进展、验收产出。
+所有东西都在你自己的电脑上跑，用的是你自己已有的订阅。
+
+需要
+----
+· macOS 13 或更新（Apple 芯片、Intel 都行）
+· 至少装好并登录一家 Agent：Claude Code、Codex 命令行、Gemini（agy），或者 Grok Bot 应用
+· 苹果「命令行开发者工具」（大多数用 Claude Code / Codex 的人已经装了；没装的话第一次打开 Volvox 会提示你一键安装）
+
+安装（3 步）
+-----------
+1. 解压，把 Volvox 拖进「应用程序」文件夹。
+   （一定要先拖进去再打开，直接在「下载」里打开会被系统放在临时位置运行。）
+
+2. 第一次打开：因为没有付费的苹果开发者签名，macOS 会拦一下，按下面做一次就好，以后正常打开：
+   · macOS 15 及以上：双击 Volvox → 出现提示后点「完成」→ 打开「系统设置 → 隐私与安全性」，
+     拉到最下面，在「已阻止打开 Volvox」那一行点「仍要打开」→ 输入开机密码 → 再点「打开」。
+   · macOS 13、14：在「应用程序」里右键（或按住 Control 点）Volvox →「打开」→ 再点「打开」。
+
+3. 打开后会出现新手引导，三步：选一个放项目的文件夹 → 检查 / 连接各家 Agent → 派第一个活试试。
+   菜单栏右上角会出现 Volvox 的图标，点开看各家额度；点「打开工作台」进入主窗口。
+
+「连接 Agent」会改什么
+--------------------
+引导第二步的「连接」按钮会在 Claude（~/.claude/settings.json）、Codex（~/.codex/hooks.json）里登记几个钩子，
+再给三家登记共享任务记忆（taskmem）。钩子只上报「哪个对话在干活 / 停了 / 等你批准」这类状态，
+不带对话内容，也从不替你批准任何操作。改之前原文件会备份到
+~/Library/Application Support/Volvox/backups/，你已有的设置一个字都不动。不点「连接」也能用，只是看不到实时状态。
+
+装在哪里
+--------
+· 应用：/Applications/Volvox.app
+· 后台和数据：~/Library/Application Support/Volvox/
+· 终端守护进程：~/Applications/Volvox 终端.app
+· 后台服务：~/Library/LaunchAgents/local.volvox.backend.plist、local.volvox.term.plist
+· 登录时自动打开：系统设置 → 通用 → 登录项（可以在这里关掉）
+
+卸载
+----
+1. 先在 Volvox 里断开各家 Agent：菜单「视图 → 设置…」，在每一家后面点「断开」。
+   （会撤掉 Volvox 登记的钩子和共享记忆，只删 Volvox 加的那几条。忘了这一步也没关系：
+   Volvox 的钩子在找不到程序时会直接放行，不会挡住你使用 Claude / Codex。）
+2. 菜单栏 Volvox 图标 → 退出。
+3. 在终端里停掉两个后台服务：
+   launchctl bootout gui/$(id -u)/local.volvox.backend
+   launchctl bootout gui/$(id -u)/local.volvox.term
+4. 把上面「装在哪里」列的文件和文件夹移到废纸篓。

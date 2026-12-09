@@ -1,0 +1,37 @@
+{
+  "displayName": {
+    "zh": "霓虹 · 四人",
+    "en": "Neon · Cast"
+  },
+  "category": "cast",
+  "order": 50,
+  "mode": "dark",
+  "family": "neon",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#f5f1ea",
+    "ink2": "rgba(245,241,234,0.74)",
+    "ink3": "rgba(245,241,234,0.56)",
+    "ink4": "rgba(245,241,234,0.4)",
+    "accent": "#e6c48a",
+    "accentSoft": "#eed6ad",
+    "focus": "#ebd0a1",
+    "surface": "rgba(1,0,4,0.5)",
+    "glass": "rgba(1,0,4,0.6)",
+    "glassSoft": "rgba(1,0,4,0.5)",
+    "glassStrong": "rgba(1,0,4,0.78)",
+    "border": "rgba(245,241,234,0.14)",
+    "borderSoft": "rgba(245,241,234,0.07)",
+    "borderStrong": "rgba(230,196,138,0.3)",
+    "blur": "8px",
+    "hover": "rgba(245,241,234,0.09)",
+    "selection": "rgba(230,196,138,0.22)",
+    "scrimTop": "rgba(1,0,4,0.2)",
+    "scrimMid": "rgba(1,0,4,0.28)",
+    "scrimBot": "rgba(1,0,4,0.5)",
+    "baseColor": "#010004"
+  }
+}

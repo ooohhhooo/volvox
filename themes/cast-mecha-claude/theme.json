@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "机甲 · Claude",
+    "en": "Mecha · Claude"
+  },
+  "category": "cast",
+  "order": 71,
+  "mode": "light",
+  "family": "mecha",
+  "agent": "claude",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#2d2522",
+    "ink2": "rgba(45,37,34,0.76)",
+    "ink3": "rgba(45,37,34,0.58)",
+    "ink4": "rgba(45,37,34,0.42)",
+    "accent": "#aa6c42",
+    "accentSoft": "#c89f84",
+    "focus": "#aa6c42",
+    "surface": "rgba(249,247,250,0.5)",
+    "glass": "rgba(249,247,250,0.66)",
+    "glassSoft": "rgba(249,247,250,0.54)",
+    "glassStrong": "rgba(249,247,250,0.84)",
+    "border": "rgba(45,37,34,0.12)",
+    "borderSoft": "rgba(45,37,34,0.06)",
+    "borderStrong": "rgba(170,108,66,0.35)",
+    "blur": "10px",
+    "hover": "rgba(45,37,34,0.06)",
+    "selection": "rgba(170,108,66,0.18)",
+    "scrimTop": "rgba(249,247,250,0.24)",
+    "scrimMid": "rgba(249,247,250,0.29)",
+    "scrimBot": "rgba(249,247,250,0.37)",
+    "baseColor": "#f9f7fa"
+  }
+}

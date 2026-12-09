@@ -1,0 +1,37 @@
+{
+  "displayName": {
+    "zh": "暗调 · 四人",
+    "en": "Noir · Cast"
+  },
+  "category": "cast",
+  "order": 10,
+  "mode": "dark",
+  "family": "noir",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#f5f1ea",
+    "ink2": "rgba(245,241,234,0.74)",
+    "ink3": "rgba(245,241,234,0.56)",
+    "ink4": "rgba(245,241,234,0.4)",
+    "accent": "#e6c48a",
+    "accentSoft": "#eed6ad",
+    "focus": "#ebd0a1",
+    "surface": "rgba(4,3,6,0.5)",
+    "glass": "rgba(4,3,6,0.6)",
+    "glassSoft": "rgba(4,3,6,0.5)",
+    "glassStrong": "rgba(4,3,6,0.78)",
+    "border": "rgba(245,241,234,0.14)",
+    "borderSoft": "rgba(245,241,234,0.07)",
+    "borderStrong": "rgba(230,196,138,0.3)",
+    "blur": "8px",
+    "hover": "rgba(245,241,234,0.09)",
+    "selection": "rgba(230,196,138,0.22)",
+    "scrimTop": "rgba(4,3,6,0.2)",
+    "scrimMid": "rgba(4,3,6,0.28)",
+    "scrimBot": "rgba(4,3,6,0.5)",
+    "baseColor": "#040306"
+  }
+}

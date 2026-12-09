@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "全息 · Claude",
+    "en": "Holo · Claude"
+  },
+  "category": "cast",
+  "order": 41,
+  "mode": "dark",
+  "family": "holo",
+  "agent": "claude",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#f5eee7",
+    "ink2": "rgba(245,238,231,0.74)",
+    "ink3": "rgba(245,238,231,0.56)",
+    "ink4": "rgba(245,238,231,0.4)",
+    "accent": "#ec965c",
+    "accentSoft": "#f2b68d",
+    "focus": "#f0ab7d",
+    "surface": "rgba(2,3,6,0.5)",
+    "glass": "rgba(2,3,6,0.6)",
+    "glassSoft": "rgba(2,3,6,0.5)",
+    "glassStrong": "rgba(2,3,6,0.78)",
+    "border": "rgba(245,238,231,0.14)",
+    "borderSoft": "rgba(245,238,231,0.07)",
+    "borderStrong": "rgba(236,150,92,0.3)",
+    "blur": "8px",
+    "hover": "rgba(245,238,231,0.09)",
+    "selection": "rgba(236,150,92,0.22)",
+    "scrimTop": "rgba(2,3,6,0.2)",
+    "scrimMid": "rgba(2,3,6,0.28)",
+    "scrimBot": "rgba(2,3,6,0.5)",
+    "baseColor": "#020306"
+  }
+}

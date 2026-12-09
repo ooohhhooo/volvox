@@ -1,0 +1,38 @@
+{
+  "displayName": {
+    "zh": "机甲 · Codex",
+    "en": "Mecha · Codex"
+  },
+  "category": "cast",
+  "order": 72,
+  "mode": "light",
+  "family": "mecha",
+  "agent": "codex",
+  "background": "bg.jpg",
+  "preview": "preview.jpg",
+  "backgroundFit": "cover",
+  "backgroundPosition": "center",
+  "style": {
+    "ink": "#282531",
+    "ink2": "rgba(40,37,49,0.76)",
+    "ink3": "rgba(40,37,49,0.58)",
+    "ink4": "rgba(40,37,49,0.42)",
+    "accent": "#8270ad",
+    "accentSoft": "#aea2ca",
+    "focus": "#8270ad",
+    "surface": "rgba(247,243,249,0.5)",
+    "glass": "rgba(247,243,249,0.66)",
+    "glassSoft": "rgba(247,243,249,0.54)",
+    "glassStrong": "rgba(247,243,249,0.84)",
+    "border": "rgba(40,37,49,0.12)",
+    "borderSoft": "rgba(40,37,49,0.06)",
+    "borderStrong": "rgba(130,112,173,0.35)",
+    "blur": "10px",
+    "hover": "rgba(40,37,49,0.06)",
+    "selection": "rgba(130,112,173,0.18)",
+    "scrimTop": "rgba(247,243,249,0.24)",
+    "scrimMid": "rgba(247,243,249,0.29)",
+    "scrimBot": "rgba(247,243,249,0.37)",
+    "baseColor": "#f7f3f9"
+  }
+}
