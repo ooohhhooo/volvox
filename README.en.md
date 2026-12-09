@@ -10,6 +10,8 @@ Everything runs on your own computer using the subscriptions you already have; t
 > **Any commercial use is prohibited**, including selling the software or a modified version, offering it as a paid service, or using it for for-profit work inside a company. Contact the author for a commercial license.
 > Because of the noncommercial restriction this is not "open source" under the OSI definition; strictly speaking it is a source-available project.
 
+![Volvox home: the squad, the dispatcher, project cards, today's briefing and who's doing what](docs/screenshots/en-overview.jpg)
+
 ---
 
 ## Contents
@@ -66,6 +68,10 @@ The UI is mainly in Chinese, with an English mode (`⇧⌘E`). Some strings are 
 - **Task page:** split into any layout of panes (`⌘D` / `⇧⌘D`), each holding a terminal, a chat view or a file. The right rail shows subtasks, an output library and pinned references.
 - **Task tools:** context meter with "compact & continue", redo with another agent, mark complete, and **undo this task's changes** (restores the text-file snapshot taken at dispatch; new files are moved to `撤销时移走/`).
 
+![Project home: new task, previews and changes, project brain, progress checklist](docs/screenshots/en-project.jpg)
+
+![Task page: chat history, this task's outputs, subtasks and project brain](docs/screenshots/en-task.jpg)
+
 ### 4. Dispatching, competing drafts and automatic fallback
 
 - Volvox gives every agent an MCP server called **taskmem**, so any agent can:
@@ -107,6 +113,10 @@ The UI is mainly in Chinese, with an English mode (`⇧⌘E`). Some strings are 
 - **Find files** (`⌘P`): search across all projects; `⌘↵` inserts `@path` into the terminal.
 - **Plugins:** put a `plugin.json` and an `index.html` in `~/Library/Application Support/Volvox/plugins/<id>/` to add a custom viewer for a file type (runs in a sandbox).
 
+![Image review: boxes, pins, review stage](docs/screenshots/en-image-review.jpg)
+
+![Video review: frame stepping, linked subtitles, final mark, send to agent](docs/screenshots/en-video-review.jpg)
+
 ### 8. Project brain and progress file
 
 - **Project brain:** long-term memory per project, split into decisions / to-dos / dead ends / key files / notes. It is written into the project's `AGENTS.md`, so all four agents read it when they start.
@@ -126,6 +136,8 @@ The UI is mainly in Chinese, with an English mode (`⇧⌘E`). Some strings are 
 - Daily usage, model share, the projects using the most quota, pace against an even-usage line, and a **refilling soon** timetable.
 - The menu-bar icon shows the highest usage percentage and turns red at 85% or more.
 
+![Quota page: daily usage, model share, top projects, per-agent windows and refill timetable](docs/screenshots/en-quota.jpg)
+
 ### 11. Toolbox (`⌘4`)
 
 - All the **MCP servers, Skills and command-line tools** installed for each agent, in one place.
@@ -141,6 +153,12 @@ The UI is mainly in Chinese, with an English mode (`⇧⌘E`). Some strings are 
 - **Themes:** light / dark, 10 character theme families (the wallpaper follows whoever you are chatting with), or your own image.
 - **Guided tour:** walks you through the real UI step by step, using a practice project; terms have explanation popups.
 - **Demo mode** (`⇧⌘H`): for screen recordings; shows only the current project and masks paths and folder names.
+
+![All-tasks big screen: every task, task details, each step](docs/screenshots/en-all-tasks.jpg)
+
+![Light mode with a character theme](docs/screenshots/en-theme.jpg)
+
+> Screenshots are taken from a demo environment with sample data only. Some parts of the UI are not translated into English yet.
 
 ---
 
