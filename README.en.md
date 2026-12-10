@@ -164,17 +164,60 @@ The UI is mainly in Chinese, with an English mode (`⇧⌘E`). Some strings are 
 
 ## Installation
 
+There are two ways to install: **most people should use the installer** (download, drag, done; nothing else to install). Use the source install if you want to change the code.
+
 ### Requirements
 
 - macOS 13 or later (Apple silicon or Intel)
-- Python 3.9+ and the Xcode Command Line Tools (`xcode-select --install`, needed to compile the Swift shell)
-- At least one agent installed and signed in: [Claude Code](https://docs.anthropic.com/claude-code), the Codex CLI, Gemini (the `agy` CLI from Antigravity) or Grok Build. You can also install them from the Volvox onboarding after installing Volvox.
+- At least one agent: [Claude Code](https://docs.anthropic.com/claude-code), the Codex CLI, Gemini (the `agy` CLI from Antigravity) or Grok Build. Don't have one yet? You can install and sign in from the Volvox onboarding.
 
-### Install from source
+### Option 1: Installer (recommended)
+
+The installer bundles its own Python. **You don't need to install Python or the Xcode Command Line Tools.**
+
+**1. Download**
+
+Download `Volvox.dmg` from the [Releases page](https://github.com/ooohhhooo/volvox/releases/latest). One file works on both Apple silicon and Intel.
+
+**2. Drag it into Applications**
+
+Double-click `Volvox.dmg`. In the window that opens, drag the **Volvox** icon onto the **Applications** folder next to it. You can then eject and delete the DMG.
+
+> Always drag it into Applications before opening it. If you open it straight from the DMG, macOS runs it from a temporary location and launch-at-login and updates won't work (Volvox will remind you to move it first).
+
+**3. First launch: allow it to run**
+
+Volvox doesn't have a paid Apple Developer signature, so macOS blocks it the first time. Do this once for your macOS version; after that it opens normally:
+
+- **macOS 15 and later:**
+  1. Double-click Volvox in Applications. When the "cannot be opened" message appears, click **Done**.
+  2. Open **System Settings → Privacy & Security** and scroll to the bottom.
+  3. Next to "Volvox was blocked", click **Open Anyway**, enter your login password, then click **Open**.
+- **macOS 13 and 14:** In Applications, **right-click** (or Control-click) Volvox → **Open** → click **Open** again.
+
+**4. Let it set up the backend**
+
+On first launch Volvox installs its backend into `~/Library/Application Support/Volvox/` (about ten seconds). When it's done, the Volvox icon (three arcs around a dot) appears at the top right of the menu bar and the main window shows the onboarding. Continue with the [Tutorial](#tutorial) below.
+
+**Updating:** download the new `Volvox.dmg`, drag it in as in step 2, choose **Replace**, and open it once. Your settings, task history and custom themes are kept.
+
+**Optional: git.** Change diffs and competing drafts need git. Without it, those two features are unavailable and everything else works. To enable them, run `xcode-select --install` in Terminal to install Apple's Command Line Tools (which include git), or install git with Homebrew.
+
+**Troubleshooting:**
+
+| Problem | What to do |
+|---|---|
+| "Volvox is damaged and can't be opened" | macOS most likely quarantined the download. Run `xattr -dr com.apple.quarantine /Applications/Volvox.app` in Terminal, then open it again |
+| "Volvox 没装好" (setup failed) | Paste the message text into an [issue](https://github.com/ooohhhooo/volvox/issues). Volvox retries setup the next time it opens |
+| No menu-bar icon | With many menu-bar icons it can be hidden behind the notch; you can also just open Volvox again from Applications |
+
+### Option 2: Install from source
+
+Requires Python 3.9+ and the Xcode Command Line Tools (`xcode-select --install`, needed to compile the Swift shell).
 
 ```sh
-git clone https://github.com/ooohhhooo/volvox-oss.git
-cd volvox-oss
+git clone https://github.com/ooohhhooo/volvox.git
+cd volvox
 bash install.sh
 ```
 
@@ -193,9 +236,21 @@ AGENTTERM_RESTART=1 bash install.sh
 
 > The app is ad-hoc signed and not notarized by Apple. A build you compile yourself won't be blocked; for a package built by someone else, the first launch needs "Open Anyway" in System Settings → Privacy & Security.
 
-### Packaging for another Mac
+### Building the installer yourself
 
-`packaging/package.sh` builds a universal installer that performs the steps above on first launch; see `packaging/安装说明.txt`.
+```sh
+bash packaging/package.sh
+```
+
+The output is `dist/<time>/Volvox-<time>.dmg`, universal for Apple silicon and Intel. The script:
+
+1. Builds the Swift shell as a universal binary and bundles the backend, web UI and themes
+2. Builds a trimmed universal Python with `packaging/build-python.sh` (from [python-build-standalone](https://github.com/astral-sh/python-build-standalone): one download per architecture, merged into one; the first run downloads about 45 MB, later runs use the cache in `~/Library/Caches/volvox-build/`), then runs `packaging/check-backend.py` to confirm the backend works on it
+3. Ad-hoc signs everything and creates the DMG
+
+While creating the DMG it asks Finder to lay out the window icons, so the first run asks to "control Finder". If you decline, the build still works and the icons use the default arrangement. To skip the prompt: `DMG_PLAIN=1 bash packaging/package.sh`.
+
+On first launch the installer runs `packaging/bootstrap.sh`, which places the bundled Python in `~/Library/Application Support/Volvox/python/`. The backend service, the terminal daemon and the hooks registered with each agent all use it. The user-facing guide shipped in the DMG is `packaging/安装说明.txt`.
 
 ---
 
@@ -330,7 +385,7 @@ None of these are required; the main features work without them.
    for s in app backend term; do launchctl bootout gui/$(id -u)/local.volvox.$s 2>/dev/null; done
    rm -f ~/Library/LaunchAgents/local.volvox.{app,backend,term}.plist
    ```
-4. Delete `~/Applications/Volvox.app` (or `/Applications/Volvox.app` for the packaged version), `~/Applications/Volvox 终端.app` and `~/Library/Application Support/Volvox/`.
+4. Delete `~/Applications/Volvox.app` (or `/Applications/Volvox.app` for the packaged version), `~/Applications/Volvox 终端.app` and `~/Library/Application Support/Volvox/` (for the packaged version this also removes its bundled Python).
 
 ---
 
@@ -348,10 +403,10 @@ None of these are required; the main features work without them.
 | macOS shell | `AgentBar/` (Swift), `AgentTerm/` | Main window, menu bar, native menus, notifications; terminal-daemon wrapper |
 | Themes | `themes/` | UI skins and character art |
 | Chrome extension | `chrome-extension/` | Reads usage on the Google Flow / Gemini web pages |
-| Packaging | `packaging/` | Installer and first-launch script |
+| Packaging | `packaging/` | DMG build (`package.sh`), bundled universal Python (`build-python.sh`, `check-backend.py`), first-launch setup (`bootstrap.sh`) |
 | Bundled Python libraries | `pylib/` | pyte, wcwidth (terminal rendering) |
 
-Backend code must stay compatible with Python 3.9. The web UI has no build step; after `bash install.sh` open pages reload automatically.
+Backend code must stay compatible with Python 3.9 (a source install uses the system Python; the installer bundles 3.13). The web UI has no build step; after `bash install.sh` open pages reload automatically.
 
 ---
 

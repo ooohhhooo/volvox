@@ -2,14 +2,33 @@
 # Volvox 打包版：第一次打开（或升级后第一次打开）时由 Volvox.app 调用，把后台装好。
 # 用法：bootstrap.sh <payload 目录> <Volvox.app 路径>
 # 做的事和开发用的 install.sh 一样，只是不编译（应用包里已经是编译好的）：
-#   复制后台和界面 → ~/Library/Application Support/Volvox；建两个后台服务（后台、终端守护）；写版本号。
+#   装内置 Python；复制后台和界面 → ~/Library/Application Support/Volvox；建两个后台服务（后台、终端守护）；写版本号。
 # 已有的东西只更新、不删除：你的设置、任务记录、自定义主题都不动；正在跑的终端也不打断。
 set -euo pipefail
 P="$1"
 RT="$HOME/Library/Application Support/Volvox"
 UIDN=$(id -u)
-PY3=/usr/bin/python3
-"$PY3" -c 'import sys; assert sys.version_info >= (3, 9), sys.version' || { echo "需要 Python 3.9 以上（苹果命令行工具自带）"; exit 1; }
+
+# 内置 Python（包里自带，不用装苹果命令行工具）：放到运行目录的固定位置。
+# 后台、终端守护、登记到各家 Agent 的钩子和共享记忆都用这个路径，以后 Volvox.app 升级或挪位置也不会断。
+# 版本变了才换：先复制到旁边，整个好了再替换，复制到一半出错不会把能用的那份弄坏。
+if [ -x "$P/python/bin/python3" ]; then
+  if ! cmp -s "$P/python/VERSION" "$RT/python/VERSION" 2>/dev/null; then
+    echo "0/4 内置 Python $(cat "$P/python/VERSION")"
+    mkdir -p "$RT"
+    rm -rf "$RT/python.new" "$RT/python.old"
+    ditto "$P/python" "$RT/python.new"
+    xattr -dr com.apple.quarantine "$RT/python.new" 2>/dev/null || true
+    "$RT/python.new/bin/python3" -c 'import ssl, sqlite3' || { echo "内置 Python 跑不起来"; exit 1; }
+    [ -d "$RT/python" ] && mv "$RT/python" "$RT/python.old"
+    mv "$RT/python.new" "$RT/python"
+    rm -rf "$RT/python.old"
+  fi
+  PY3="$RT/python/bin/python3"
+else
+  PY3=/usr/bin/python3   # 老的包（没带 Python）：用苹果命令行工具里的
+fi
+"$PY3" -c 'import sys; assert sys.version_info >= (3, 9), sys.version' || { echo "需要 Python 3.9 以上"; exit 1; }
 
 echo "1/4 后台和界面 → $RT"
 mkdir -p "$RT/panel" "$RT/themes"

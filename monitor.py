@@ -26,6 +26,37 @@ import pickle
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+
+def _git_guard():
+    """没装苹果命令行工具的 Mac 上，/usr/bin/git 只是个占位：一调用就弹「安装命令行开发者工具」窗口。
+    打包版自带 Python，不再要求装它，所以这时在 PATH 最前面放一个同名小脚本，后台（和它开的子进程）调 git 都先经过它：
+    装好了命令行工具就照常转给 /usr/bin/git；还没装就直接报「git 不可用」，不弹窗——用 git 的功能（改动对比、并行比稿）按「不是 git 仓库」处理。
+    装了 Homebrew 等别的 git，或者命令行工具本来就在：什么都不做。"""
+    if shutil.which('git') != '/usr/bin/git':
+        return
+    try:
+        if subprocess.run(['/usr/bin/xcode-select', '-p'], capture_output=True, timeout=5).returncode == 0:
+            return
+    except (OSError, subprocess.TimeoutExpired):
+        return
+    d = Path(__file__).resolve().parent / 'shims'
+    body = ('#!/bin/sh\n# Volvox 放的（见 monitor.py _git_guard）：没装苹果命令行工具时，别让 /usr/bin/git 弹安装窗口\n'
+            'if /usr/bin/xcode-select -p >/dev/null 2>&1; then exec /usr/bin/git "$@"; fi\n'
+            'echo "git 不可用：这台 Mac 还没装苹果命令行开发者工具（终端里运行 xcode-select --install 可安装）" >&2\n'
+            'exit 1\n')
+    try:
+        d.mkdir(exist_ok=True)
+        f = d / 'git'
+        if not f.exists() or f.read_text() != body:
+            f.write_text(body)
+        f.chmod(0o755)
+    except OSError:
+        return
+    os.environ['PATH'] = f'{d}{os.pathsep}{os.environ.get("PATH", "")}'
+
+
+_git_guard()
 import taskgraph  # noqa: E402
 import projbrain  # noqa: E402  项目内共享记忆 + 共享 Skill
 import workspace  # noqa: E402

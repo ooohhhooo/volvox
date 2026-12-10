@@ -166,17 +166,60 @@ Volvox 把这些收进一个地方：
 
 ## 安装
 
+两种装法：**普通用户用安装包**（下载、拖一下就好，什么都不用另外装）；想改代码的用源码安装。
+
 ### 需要
 
 - macOS 13 或更新（Apple 芯片、Intel 都行）
-- Python 3.9+、Xcode 命令行工具（`xcode-select --install`，编译 Swift 外壳要用）
-- 至少装好并登录一家 Agent：[Claude Code](https://docs.anthropic.com/claude-code)、Codex 命令行、Gemini（Antigravity 的 `agy` 命令行）或 Grok Build。也可以装好 Volvox 后在引导里一键安装。
+- 至少一家 Agent：[Claude Code](https://docs.anthropic.com/claude-code)、Codex 命令行、Gemini（Antigravity 的 `agy` 命令行）或 Grok Build。还没装也没关系，装好 Volvox 后在新手引导里可以一键安装、登录。
 
-### 从源码安装
+### 方式一：安装包（推荐）
+
+安装包里自带 Python，**不用装 Python，也不用装 Xcode 命令行工具**。
+
+**1. 下载**
+
+到 [Releases 页面](https://github.com/ooohhhooo/volvox/releases/latest) 下载 `Volvox.dmg`（Apple 芯片和 Intel 通用，同一个文件）。
+
+**2. 拖进「应用程序」**
+
+双击 `Volvox.dmg`，在弹出的窗口里把 **Volvox** 图标拖到右边的 **Applications** 文件夹上，然后可以把 DMG 推出、删掉。
+
+> 一定要先拖进「应用程序」再打开。直接在 DMG 里双击，macOS 会把它放在临时位置运行，登录自启和更新都会失效（Volvox 会提示你先拖进去）。
+
+**3. 第一次打开：允许运行**
+
+Volvox 没有付费的苹果开发者签名，第一次打开 macOS 会拦一下。按你的系统版本做一次，以后就正常双击打开：
+
+- **macOS 15 及以上：**
+  1. 在「应用程序」里双击 Volvox，出现「无法打开」的提示后点 **完成**。
+  2. 打开 **系统设置 → 隐私与安全性**，拉到最下面。
+  3. 在「已阻止打开 Volvox」那一行点 **仍要打开**，输入开机密码，再点 **打开**。
+- **macOS 13、14：** 在「应用程序」里**右键**（或按住 Control 点）Volvox → **打开** → 再点 **打开**。
+
+**4. 等它装好后台**
+
+第一次打开会自动把后台装到 `~/Library/Application Support/Volvox/`（十几秒）。装好后菜单栏右上角出现 Volvox 图标（三道弧绕一个圆点），主窗口里出现新手引导，接着看下面的[上手教程](#上手教程)。
+
+**升级：** 下载新的 `Volvox.dmg`，照第 2 步拖进去、选「替换」，再打开一次就行。你的设置、任务记录、自定义主题都不会动。
+
+**可选：git。** 改动对比、并行比稿这两个功能要用 git。没装的话这两个功能暂时用不了，其它都正常；想用的话在「终端」里运行 `xcode-select --install` 装苹果命令行工具（里面有 git），或者用 Homebrew 装 git。
+
+**遇到问题：**
+
+| 现象 | 怎么办 |
+|---|---|
+| 提示「Volvox 已损坏，无法打开」 | 多半是下载时被系统打了隔离标记。在「终端」里运行 `xattr -dr com.apple.quarantine /Applications/Volvox.app`，再打开 |
+| 弹出「Volvox 没装好」 | 把弹窗里的文字发到 [Issues](https://github.com/ooohhhooo/volvox/issues)；下次打开会自动重试 |
+| 菜单栏没有图标 | 菜单栏图标太多时会被刘海挡住；也可以直接在「应用程序」里再打开一次 Volvox |
+
+### 方式二：从源码安装
+
+需要 Python 3.9+ 和 Xcode 命令行工具（`xcode-select --install`，编译 Swift 外壳要用）。
 
 ```sh
-git clone https://github.com/ooohhhooo/volvox-oss.git
-cd volvox-oss
+git clone https://github.com/ooohhhooo/volvox.git
+cd volvox
 bash install.sh
 ```
 
@@ -195,9 +238,21 @@ AGENTTERM_RESTART=1 bash install.sh
 
 > 应用是临时签名（ad-hoc），没有经过苹果公证。从源码自己编译的不会被拦；拿别人打好的包，第一次打开要在「系统设置 → 隐私与安全性」里点「仍要打开」。
 
-### 打包给别的电脑
+### 自己打安装包
 
-`packaging/package.sh` 会打一个通用安装包，第一次打开时自动完成上面的安装步骤，说明见 `packaging/安装说明.txt`。
+```sh
+bash packaging/package.sh
+```
+
+产物在 `dist/<时间>/Volvox-<时间>.dmg`，Apple 芯片和 Intel 通用。它会：
+
+1. 把 Swift 外壳编成通用版，带上后台、网页、主题
+2. 用 `packaging/build-python.sh` 做一份精简的通用版 Python（来自 [python-build-standalone](https://github.com/astral-sh/python-build-standalone)，两种芯片各下一份再合成；第一次要联网下载约 45MB，之后用 `~/Library/Caches/volvox-build/` 里的缓存），再用 `packaging/check-backend.py` 检查后台代码在这份 Python 上都能跑
+3. 临时签名，做成 DMG
+
+做 DMG 时会请「访达」摆好窗口里的图标位置，第一次会问「允许控制访达」；不允许也能打包，只是图标按默认排列。不想弹这个询问：`DMG_PLAIN=1 bash packaging/package.sh`。
+
+安装包第一次打开时由 `packaging/bootstrap.sh` 完成安装：内置 Python 放到 `~/Library/Application Support/Volvox/python/`，后台服务、终端守护和登记给各家 Agent 的钩子都用它。给用户看的说明随 DMG 附带：`packaging/安装说明.txt`。
 
 ---
 
@@ -332,7 +387,7 @@ AGENTTERM_RESTART=1 bash install.sh
    for s in app backend term; do launchctl bootout gui/$(id -u)/local.volvox.$s 2>/dev/null; done
    rm -f ~/Library/LaunchAgents/local.volvox.{app,backend,term}.plist
    ```
-4. 删除 `~/Applications/Volvox.app`（安装包版在 `/Applications/Volvox.app`）、`~/Applications/Volvox 终端.app`、`~/Library/Application Support/Volvox/`。
+4. 删除 `~/Applications/Volvox.app`（安装包版在 `/Applications/Volvox.app`）、`~/Applications/Volvox 终端.app`、`~/Library/Application Support/Volvox/`（安装包版自带的 Python 也在这里面，一起删掉）。
 
 ---
 
@@ -350,10 +405,10 @@ AGENTTERM_RESTART=1 bash install.sh
 | macOS 外壳 | `AgentBar/`（Swift）、`AgentTerm/` | 主窗口、菜单栏、原生菜单、通知；终端守护的外壳 |
 | 主题 | `themes/` | 界面皮肤和角色图 |
 | Chrome 扩展 | `chrome-extension/` | 读 Google Flow / Gemini 网页上的用量 |
-| 打包 | `packaging/` | 安装包和首次启动脚本 |
+| 打包 | `packaging/` | 打 DMG（`package.sh`）、内置通用版 Python（`build-python.sh`、`check-backend.py`）、首次启动安装（`bootstrap.sh`） |
 | 自带 Python 库 | `pylib/` | pyte、wcwidth（终端渲染） |
 
-后台代码要兼容 Python 3.9；网页没有构建步骤，改完 `bash install.sh` 后页面会自动刷新。
+后台代码要兼容 Python 3.9（源码安装用系统的 Python；安装包自带 3.13）；网页没有构建步骤，改完 `bash install.sh` 后页面会自动刷新。
 
 ---
 

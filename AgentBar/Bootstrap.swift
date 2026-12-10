@@ -47,8 +47,9 @@ enum Bootstrap {
         let have = (try? String(contentsOf: RUNTIME.appendingPathComponent(".payload-version"), encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         let monitorThere = FileManager.default.fileExists(atPath: RUNTIME.appendingPathComponent("monitor.py").path)
         if want == have && monitorThere { registerLogin(); return }
-        // 后台要用苹果命令行工具里的 Python
-        if run("/usr/bin/xcode-select", ["-p"]).0 != 0 {
+        // 包里自带 Python（payload/python）就不用苹果命令行工具；只有没带的老包才要它里面的 Python
+        let bundledPython = FileManager.default.isExecutableFile(atPath: payload.appendingPathComponent("python/bin/python3").path)
+        if !bundledPython && run("/usr/bin/xcode-select", ["-p"]).0 != 0 {
             let r = alert("还需要装一个苹果官方组件", "Volvox 的后台用的是「命令行开发者工具」里自带的 Python（免费，苹果官方，约几百 MB）。\n\n点「安装」会弹出系统的安装窗口，装完再打开 Volvox。", ["安装", "退出"])
             if r == .alertFirstButtonReturn { _ = run("/usr/bin/xcode-select", ["--install"]) }
             exit(0)

@@ -16,6 +16,7 @@
 | Chakra Petch、Rajdhani 字体 | `panel/bigscreen/fonts/` | SIL Open Font License 1.1 | https://fonts.google.com |
 | pyte | `pylib/pyte/`（许可证原文：`pylib/pyte/LICENSE`） | LGPL-3.0 | https://github.com/selectel/pyte |
 | wcwidth 0.9.6（只带纯 Python 部分） | `pylib/wcwidth/`（许可证原文：`pylib/wcwidth/LICENSE`） | MIT | https://github.com/jquast/wcwidth |
+| CPython 3.13（python-build-standalone 构建，含 OpenSSL、SQLite、libffi、zlib、XZ、bzip2、mpdecimal 等） | 不在仓库里：打安装包时由 `packaging/build-python.sh` 下载，装在 `Volvox.app/Contents/Resources/payload/python/`（许可证原文：`python/lib/python3.13/LICENSE.txt`） | Python 软件基金会许可证 2.0；所含各库分别为 Apache-2.0（OpenSSL）、公有领域（SQLite）、MIT（libffi）等 | https://github.com/astral-sh/python-build-standalone |
 
 ## 商标
 

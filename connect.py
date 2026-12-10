@@ -10,6 +10,7 @@ import json
 import os
 import re
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import sys
@@ -62,8 +63,9 @@ def _read_json(p, default):
 
 def _hook_cmd(app, ev):
     # 文件不在（Volvox 删掉了）就直接放行；任何情况都不返回失败——Claude 把退出码 2 当成「拦下」，不能因为 Volvox 不在了挡住你发消息
+    # Python 路径要加引号：打包版用的内置 Python 在「Application Support」里，路径带空格
     f = f"{RT}/hook.py"
-    return f"[ ! -f '{f}' ] || {PY} '{f}' {app} {ev} || true"
+    return f"[ ! -f '{f}' ] || {shlex.quote(PY)} '{f}' {app} {ev} || true"
 
 
 def _mark():
@@ -75,7 +77,7 @@ def _has_mark(obj):
 
 
 def python_ok():
-    """后台要用的 Python（系统自带的就够，前提是装了苹果命令行工具）"""
+    """后台要用的 Python 能不能跑（打包版用包里自带的；源码安装用系统的，要装苹果命令行工具）"""
     try:
         r = subprocess.run([PY, '-c', 'import sys; print(sys.version_info[:2] >= (3, 9))'], capture_output=True, text=True, timeout=8)
         return r.stdout.strip() == 'True'

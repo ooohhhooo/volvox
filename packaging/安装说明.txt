@@ -8,12 +8,15 @@ Volvox 是一个 Mac 上的多 Agent 调度台：在一个地方给 Claude Code�
 ----
 · macOS 13 或更新（Apple 芯片、Intel 都行）
 · 至少装好并登录一家 Agent：Claude Code、Codex 命令行、Gemini（agy），或者 Grok Bot 应用
-· 苹果「命令行开发者工具」（大多数用 Claude Code / Codex 的人已经装了；没装的话第一次打开 Volvox 会提示你一键安装）
+  （还没装也没关系：新手引导里有一键安装和登录）
+· 不用另外装 Python：Volvox 自带一份。
+  可选：苹果「命令行开发者工具」（里面有 git）。改动对比、并行比稿这两个功能要用 git，
+  没装的话这两个功能暂时用不了，其它都正常；想装就在「终端」里运行 xcode-select --install
 
 安装（3 步）
 -----------
-1. 解压，把 Volvox 拖进「应用程序」文件夹。
-   （一定要先拖进去再打开，直接在「下载」里打开会被系统放在临时位置运行。）
+1. 双击下载的 Volvox.dmg，在打开的窗口里把 Volvox 图标拖到旁边的「Applications」（应用程序）文件夹上。
+   （一定要先拖进去再打开，直接在 DMG 里打开会被系统放在临时位置运行。拖完可以把 DMG 推出、删掉。）
 
 2. 第一次打开：因为没有付费的苹果开发者签名，macOS 会拦一下，按下面做一次就好，以后正常打开：
    · macOS 15 及以上：双击 Volvox → 出现提示后点「完成」→ 打开「系统设置 → 隐私与安全性」，
@@ -33,7 +36,7 @@ Volvox 是一个 Mac 上的多 Agent 调度台：在一个地方给 Claude Code�
 装在哪里
 --------
 · 应用：/Applications/Volvox.app
-· 后台和数据：~/Library/Application Support/Volvox/
+· 后台和数据：~/Library/Application Support/Volvox/（自带的 Python 在里面的 python/ 文件夹）
 · 终端守护进程：~/Applications/Volvox 终端.app
 · 后台服务：~/Library/LaunchAgents/local.volvox.backend.plist、local.volvox.term.plist
 · 登录时自动打开：系统设置 → 通用 → 登录项（可以在这里关掉）
