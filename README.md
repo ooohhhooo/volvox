@@ -179,7 +179,7 @@ Volvox 把这些收进一个地方：
 
 **1. 下载**
 
-到 [Releases 页面](https://github.com/ooohhhooo/volvox/releases/latest) 下载 `Volvox.dmg`（Apple 芯片和 Intel 通用，同一个文件）。
+到 [Releases 页面](https://github.com/xm-works/volvox/releases/latest) 下载 `Volvox.dmg`（Apple 芯片和 Intel 通用，同一个文件）。
 
 **2. 拖进「应用程序」**
 
@@ -210,7 +210,7 @@ Volvox 没有付费的苹果开发者签名，第一次打开 macOS 会拦一下
 | 现象 | 怎么办 |
 |---|---|
 | 提示「Volvox 已损坏，无法打开」 | 多半是下载时被系统打了隔离标记。在「终端」里运行 `xattr -dr com.apple.quarantine /Applications/Volvox.app`，再打开 |
-| 弹出「Volvox 没装好」 | 把弹窗里的文字发到 [Issues](https://github.com/ooohhhooo/volvox/issues)；下次打开会自动重试 |
+| 弹出「Volvox 没装好」 | 把弹窗里的文字发到 [Issues](https://github.com/xm-works/volvox/issues)；下次打开会自动重试 |
 | 菜单栏没有图标 | 菜单栏图标太多时会被刘海挡住；也可以直接在「应用程序」里再打开一次 Volvox |
 
 ### 方式二：从源码安装
@@ -218,7 +218,7 @@ Volvox 没有付费的苹果开发者签名，第一次打开 macOS 会拦一下
 需要 Python 3.9+ 和 Xcode 命令行工具（`xcode-select --install`，编译 Swift 外壳要用）。
 
 ```sh
-git clone https://github.com/ooohhhooo/volvox.git
+git clone https://github.com/xm-works/volvox.git
 cd volvox
 bash install.sh
 ```

@@ -177,7 +177,7 @@ The installer bundles its own Python. **You don't need to install Python or the 
 
 **1. Download**
 
-Download `Volvox.dmg` from the [Releases page](https://github.com/ooohhhooo/volvox/releases/latest). One file works on both Apple silicon and Intel.
+Download `Volvox.dmg` from the [Releases page](https://github.com/xm-works/volvox/releases/latest). One file works on both Apple silicon and Intel.
 
 **2. Drag it into Applications**
 
@@ -208,7 +208,7 @@ On first launch Volvox installs its backend into `~/Library/Application Support/
 | Problem | What to do |
 |---|---|
 | "Volvox is damaged and can't be opened" | macOS most likely quarantined the download. Run `xattr -dr com.apple.quarantine /Applications/Volvox.app` in Terminal, then open it again |
-| "Volvox 没装好" (setup failed) | Paste the message text into an [issue](https://github.com/ooohhhooo/volvox/issues). Volvox retries setup the next time it opens |
+| "Volvox 没装好" (setup failed) | Paste the message text into an [issue](https://github.com/xm-works/volvox/issues). Volvox retries setup the next time it opens |
 | No menu-bar icon | With many menu-bar icons it can be hidden behind the notch; you can also just open Volvox again from Applications |
 
 ### Option 2: Install from source
@@ -216,7 +216,7 @@ On first launch Volvox installs its backend into `~/Library/Application Support/
 Requires Python 3.9+ and the Xcode Command Line Tools (`xcode-select --install`, needed to compile the Swift shell).
 
 ```sh
-git clone https://github.com/ooohhhooo/volvox.git
+git clone https://github.com/xm-works/volvox.git
 cd volvox
 bash install.sh
 ```
