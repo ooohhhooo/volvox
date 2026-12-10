@@ -115,7 +115,7 @@ hdiutil create -quiet -volname Volvox -srcfolder "$STAGE" -fs HFS+ -format UDRW 
 MNT=""
 [ -z "${DMG_PLAIN:-}" ] && MNT="$(hdiutil attach -readwrite -noverify -noautoopen "$OUT/rw.dmg" | awk -F'\t' '/\/Volumes\//{print $NF; exit}')"
 if [ -n "$MNT" ]; then
-  /usr/bin/osascript >/dev/null 2>&1 <<OSA || echo "  （没能摆放 DMG 窗口里的图标，用默认排列）"
+  cat > "$OUT/layout.applescript" <<OSA
 tell application "Finder"
   tell disk "$(basename "$MNT")"
     open
@@ -134,6 +134,13 @@ tell application "Finder"
   end tell
 end tell
 OSA
+  # 刚挂上的盘，访达要过一会儿才认得（太早会报「找不到 disk」）：最多试 3 次
+  LAYOUT_ERR=""
+  for i in 1 2 3; do
+    sleep 2
+    LAYOUT_ERR=$(/usr/bin/osascript "$OUT/layout.applescript" 2>&1 >/dev/null) && { LAYOUT_ERR=""; break; }
+  done
+  [ -n "$LAYOUT_ERR" ] && echo "  （没能摆放 DMG 窗口里的图标，用默认排列：${LAYOUT_ERR}）"
   sync
   hdiutil detach -quiet "$MNT" || hdiutil detach -quiet -force "$MNT"
 fi
